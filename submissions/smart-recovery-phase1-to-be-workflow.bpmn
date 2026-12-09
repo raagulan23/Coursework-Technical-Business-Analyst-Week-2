@@ -1,0 +1,791 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="Definitions_SmartRecovery_ToBe" targetNamespace="http://legacytrustbank.example/smart-recovery/to-be" exporter="Camunda Modeler" exporterVersion="5.54.0">
+  <bpmn:collaboration id="Collaboration_ToBe">
+    <bpmn:participant id="Participant_Phase1" name="Smart-Recovery Phase 1 (To-Be)" processRef="Process_ToBe" />
+    <bpmn:textAnnotation id="Ann_O1">
+      <bpmn:text>O1 Faster next action: the reminder fires on the due date and the case opens with status and next step.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Assoc_Pain_O1" associationDirection="None" sourceRef="Pain_O1" targetRef="Ann_O1" />
+    <bpmn:association id="Assoc_Ann_O1" associationDirection="None" sourceRef="Ann_O1" targetRef="Task_SurfaceCase" />
+    <bpmn:textAnnotation id="Pain_O1">
+      <bpmn:text>Pain point: missed follow-ups (BP-6, FA-06 14%); no follow-up date (BP-3, 14.8%)</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Ann_O4">
+      <bpmn:text>O4 Clearer reporting: every exception is logged and counted in the weekly exception summary.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Assoc_Pain_O4" associationDirection="None" sourceRef="Pain_O4" targetRef="Ann_O4" />
+    <bpmn:association id="Assoc_Ann_O4" associationDirection="None" sourceRef="Ann_O4" targetRef="End_VerificationFailed" />
+    <bpmn:textAnnotation id="Pain_O4">
+      <bpmn:text>Pain point: no manager visibility (BP-5); unmeasured drops (BP-1)</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Ann_O5">
+      <bpmn:text>O5 Context kept: every hand-off carries reason, status, history, promise and notes, so nobody re-asks the customer. Counted by reason in the weekly summary.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Assoc_Pain_O5" associationDirection="None" sourceRef="Pain_O5" targetRef="Ann_O5" />
+    <bpmn:association id="Assoc_Ann_O5" associationDirection="None" sourceRef="Ann_O5" targetRef="End_HandedOff" />
+    <bpmn:textAnnotation id="Pain_O5">
+      <bpmn:text>Pain point: re-checking and duplicate checks (BP-2, 20.4%)</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Ann_O2">
+      <bpmn:text>O2 Less admin: the promise (or a date change) is saved once in structured form with an audit entry.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Assoc_Pain_O2" associationDirection="None" sourceRef="Pain_O2" targetRef="Ann_O2" />
+    <bpmn:association id="Assoc_Ann_O2" associationDirection="None" sourceRef="Ann_O2" targetRef="Task_SavePromise" />
+    <bpmn:textAnnotation id="Pain_O2">
+      <bpmn:text>Pain point: spreadsheet logging (BP-1, 25.2%); manual promise tracking (BP-4)</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Ann_O3">
+      <bpmn:text>O3 Consistent follow-up: a broken promise sets the next follow-up date automatically; part-payments go to the rep.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Assoc_Pain_O3" associationDirection="None" sourceRef="Pain_O3" targetRef="Ann_O3" />
+    <bpmn:association id="Assoc_Ann_O3" associationDirection="None" sourceRef="Ann_O3" targetRef="End_BackToQueue" />
+    <bpmn:textAnnotation id="Pain_O3">
+      <bpmn:text>Pain point: missed or delayed follow-up (BP-6, FA-06 14%)</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="N_Retry">
+      <bpmn:text>Retry rule (assumption, configurable): 3 attempts over 5 working days, channel varied by the rep, then team leader review. Gareth to confirm; limits reviewed against month-one attempt data.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Assoc_N_Retry" associationDirection="None" sourceRef="N_Retry" targetRef="Gw_RetryLimit" />
+    <bpmn:textAnnotation id="N_AnyStep">
+      <bpmn:text>At any step a rep can raise a hand-off flag with a reason code. It carries the vulnerability indicator, reason and contact history, and pauses reminders and retries until the receiving function accepts. Configurable maximum hold, then escalation: 1 working day to Gareth (collections side), 2 working days to Daniel (compliance side, assumption; delegate to be named). Exact rule: confirm against policy. Owners are people, not teams.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="N_SelfService">
+      <bpmn:text>Self-service resolution is not in Phase 1. Every journey is rep-initiated. The only customer touch is the optional outbound message (C6, Should) with a callback route. Customer self-service is a later consideration.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Leg_A0">
+      <bpmn:text>Red: Week 1 pain point</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Leg_A1">
+      <bpmn:text>Green: measurable outcome, resolved</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Leg_A2">
+      <bpmn:text>Amber: Should item, first to drop (C6)</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Leg_A3">
+      <bpmn:text>Black: Must items (C1, C2, C3a, C4a, C5)</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Leg_B0">
+      <bpmn:text>Purple: exception, logged, retry or review</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Leg_B1">
+      <bpmn:text>Blue: hand-off to a human team, context kept</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Leg_B2">
+      <bpmn:text>Grey: assumption or rule to confirm</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_ToBe" isExecutable="false">
+    <bpmn:documentation>Phase 1 To-Be workflow (Smart-Recovery Phase 1 scope). Representative-led: reps capture promises in structured form. No customer login, identity verification service or payment-plan selection. Capability IDs (C1-C6) match the scope document. Colour key: red = Week 1 pain point, green = outcome, purple = exception path, blue = hand-off, amber = Should item (first to drop).</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_ToBe">
+      <bpmn:lane id="Lane_Portal" name="Smart-Recovery portal (Phase 1)">
+        <bpmn:flowNodeRef>Start_FollowUpDue</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SurfaceCase</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_LogNoResponse</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_NoResponse</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_RetryLimit</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_TeamLeaderReview</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_TeamLeaderReview</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_LogFailedVerification</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_VerificationFailed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_LogNoAgreement</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Disengaged</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_HandoffFlag</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_HandedOff</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_HandoffCompliance</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_HandedOffCompliance</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_LogPlanRequest</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_PlanRequest</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SavePromise</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ConfirmPromise</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_PromiseDue</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_PromiseKept</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CloseCase</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Resolved</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_LogBrokenPromise</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_BackToQueue</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Representative" name="Representative">
+        <bpmn:flowNodeRef>Task_OpenContact</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_Responded</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_VerifyIdentity</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_Verified</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_DiscussOptions</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_AgreesToPay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_Otherwise</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CapturePromise</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ReviewPartPayment</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_PartPaid</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Customer" name="Customer">
+        <bpmn:flowNodeRef>Task_CustomerResponds</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CustomerConfirmation</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_FollowUpDue" name="Follow-up due or case newly overdue">
+      <bpmn:outgoing>F01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Task_SurfaceCase" name="Surface case with status &#38; next step; remind rep [C1, C3a]">
+      <bpmn:incoming>F01</bpmn:incoming>
+      <bpmn:outgoing>F02</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_OpenContact" name="Open case and contact customer">
+      <bpmn:incoming>F02</bpmn:incoming>
+      <bpmn:outgoing>F03</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:task id="Task_CustomerResponds" name="Receives contact; responds or ignores">
+      <bpmn:incoming>F03</bpmn:incoming>
+      <bpmn:outgoing>F04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gw_Responded" name="Customer responded?">
+      <bpmn:incoming>F04</bpmn:incoming>
+      <bpmn:outgoing>F05</bpmn:outgoing>
+      <bpmn:outgoing>F06</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_LogNoResponse" name="Log no response; schedule retry [C4a]">
+      <bpmn:incoming>F05</bpmn:incoming>
+      <bpmn:outgoing>F16</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gw_RetryLimit" name="Retry limit reached?">
+      <bpmn:incoming>F16</bpmn:incoming>
+      <bpmn:outgoing>F32</bpmn:outgoing>
+      <bpmn:outgoing>F33</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="End_NoResponse" name="No response: logged, retry scheduled">
+      <bpmn:incoming>F33</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Task_TeamLeaderReview" name="Flag case for team leader review with context pack [C4a, C5]">
+      <bpmn:incoming>F32</bpmn:incoming>
+      <bpmn:outgoing>F34</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_TeamLeaderReview" name="Team leader steps in and decides next step">
+      <bpmn:incoming>F34</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="Task_VerifyIdentity" name="Check right person; verify identity (existing bank check)">
+      <bpmn:incoming>F06</bpmn:incoming>
+      <bpmn:outgoing>F07</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gw_Verified" name="Right person and verified?">
+      <bpmn:incoming>F07</bpmn:incoming>
+      <bpmn:outgoing>F08</bpmn:outgoing>
+      <bpmn:outgoing>F09</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_LogFailedVerification" name="Log failed verification or wrong party; set follow-up [C4a]">
+      <bpmn:incoming>F08</bpmn:incoming>
+      <bpmn:outgoing>F17</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_VerificationFailed" name="Failed verification or wrong party: logged, nothing disclosed">
+      <bpmn:incoming>F17</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="Task_DiscussOptions" name="Discuss balance and options">
+      <bpmn:incoming>F09</bpmn:incoming>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gw_AgreesToPay" name="Agrees to pay or move date?">
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gw_Otherwise" name="">
+      <bpmn:incoming>F12</bpmn:incoming>
+      <bpmn:outgoing>F13</bpmn:outgoing>
+      <bpmn:outgoing>F14</bpmn:outgoing>
+      <bpmn:outgoing>F35</bpmn:outgoing>
+      <bpmn:outgoing>F15</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_CapturePromise" name="Capture or amend promise: amount, date, channel [C2]">
+      <bpmn:incoming>F11</bpmn:incoming>
+      <bpmn:outgoing>F21</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_LogNoAgreement" name="Log no agreement; schedule retry [C4a]">
+      <bpmn:incoming>F13</bpmn:incoming>
+      <bpmn:outgoing>F18</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_Disengaged" name="Customer disengaged: logged, retry scheduled">
+      <bpmn:incoming>F18</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Task_HandoffFlag" name="Hand-off flag, collections side; pause contact [C5]">
+      <bpmn:incoming>F14</bpmn:incoming>
+      <bpmn:outgoing>F19</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_HandedOff" name="Handed off with context; owner: Gareth; contact paused">
+      <bpmn:incoming>F19</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Task_HandoffCompliance" name="Hand-off flag, compliance side; pause contact [C5]">
+      <bpmn:incoming>F35</bpmn:incoming>
+      <bpmn:outgoing>F36</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_HandedOffCompliance" name="Handed off with context; owner: Daniel; payment claims: Finance, owner named by Daniel; contact paused">
+      <bpmn:incoming>F36</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Task_LogPlanRequest" name="Log plan request; route with context [C5]">
+      <bpmn:incoming>F15</bpmn:incoming>
+      <bpmn:outgoing>F20</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_PlanRequest" name="Plan request handed off; owner: Gareth (plans not in Phase 1)">
+      <bpmn:incoming>F20</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Task_SavePromise" name="Save promise or change; set follow-up; audit entry [C2, C4a]">
+      <bpmn:incoming>F21</bpmn:incoming>
+      <bpmn:outgoing>F22</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_ConfirmPromise" name="Confirm promise to customer [C6 Should: first to drop]">
+      <bpmn:incoming>F22</bpmn:incoming>
+      <bpmn:outgoing>F23</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:task id="Task_CustomerConfirmation" name="Receives confirmation and due-date reminder">
+      <bpmn:incoming>F23</bpmn:incoming>
+      <bpmn:outgoing>F24</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:intermediateCatchEvent id="Event_PromiseDue" name="Wait until promise due date, then check payment status">
+      <bpmn:incoming>F24</bpmn:incoming>
+      <bpmn:outgoing>F25</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Timer_PromiseDue" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="Gw_PromiseKept" name="Paid by due date?">
+      <bpmn:incoming>F25</bpmn:incoming>
+      <bpmn:outgoing>F26</bpmn:outgoing>
+      <bpmn:outgoing>F28</bpmn:outgoing>
+      <bpmn:outgoing>F30</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_CloseCase" name="Log outcome; close case [C4a]">
+      <bpmn:incoming>F26</bpmn:incoming>
+      <bpmn:outgoing>F27</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_Resolved" name="Resolved: paid in full">
+      <bpmn:incoming>F27</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Task_LogBrokenPromise" name="Log broken promise; set next follow-up [C4a]">
+      <bpmn:incoming>F28</bpmn:incoming>
+      <bpmn:outgoing>F29</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_BackToQueue" name="Back to follow-up queue; reminder fires on new date">
+      <bpmn:incoming>F29</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="Task_ReviewPartPayment" name="Review part-payment; agree next step for balance; log outcome [C4a]">
+      <bpmn:incoming>F30</bpmn:incoming>
+      <bpmn:outgoing>F31</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_PartPaid" name="Part-paid: balance returns to follow-up queue">
+      <bpmn:incoming>F31</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F01" sourceRef="Start_FollowUpDue" targetRef="Task_SurfaceCase" />
+    <bpmn:sequenceFlow id="F02" sourceRef="Task_SurfaceCase" targetRef="Task_OpenContact" />
+    <bpmn:sequenceFlow id="F03" sourceRef="Task_OpenContact" targetRef="Task_CustomerResponds" />
+    <bpmn:sequenceFlow id="F04" sourceRef="Task_CustomerResponds" targetRef="Gw_Responded" />
+    <bpmn:sequenceFlow id="F05" name="No" sourceRef="Gw_Responded" targetRef="Task_LogNoResponse" />
+    <bpmn:sequenceFlow id="F06" name="Yes" sourceRef="Gw_Responded" targetRef="Task_VerifyIdentity" />
+    <bpmn:sequenceFlow id="F16" sourceRef="Task_LogNoResponse" targetRef="Gw_RetryLimit" />
+    <bpmn:sequenceFlow id="F32" name="Yes" sourceRef="Gw_RetryLimit" targetRef="Task_TeamLeaderReview" />
+    <bpmn:sequenceFlow id="F33" name="No" sourceRef="Gw_RetryLimit" targetRef="End_NoResponse" />
+    <bpmn:sequenceFlow id="F34" sourceRef="Task_TeamLeaderReview" targetRef="End_TeamLeaderReview" />
+    <bpmn:sequenceFlow id="F07" sourceRef="Task_VerifyIdentity" targetRef="Gw_Verified" />
+    <bpmn:sequenceFlow id="F08" name="No" sourceRef="Gw_Verified" targetRef="Task_LogFailedVerification" />
+    <bpmn:sequenceFlow id="F09" name="Yes" sourceRef="Gw_Verified" targetRef="Task_DiscussOptions" />
+    <bpmn:sequenceFlow id="F17" sourceRef="Task_LogFailedVerification" targetRef="End_VerificationFailed" />
+    <bpmn:sequenceFlow id="F10" sourceRef="Task_DiscussOptions" targetRef="Gw_AgreesToPay" />
+    <bpmn:sequenceFlow id="F11" name="Yes" sourceRef="Gw_AgreesToPay" targetRef="Task_CapturePromise" />
+    <bpmn:sequenceFlow id="F12" name="No, something else" sourceRef="Gw_AgreesToPay" targetRef="Gw_Otherwise" />
+    <bpmn:sequenceFlow id="F13" name="Ends contact, no agreement" sourceRef="Gw_Otherwise" targetRef="Task_LogNoAgreement" />
+    <bpmn:sequenceFlow id="F14" name="Hardship, vulnerability or bereavement" sourceRef="Gw_Otherwise" targetRef="Task_HandoffFlag" />
+    <bpmn:sequenceFlow id="F35" name="Dispute, legal, suspected fraud or payment claim" sourceRef="Gw_Otherwise" targetRef="Task_HandoffCompliance" />
+    <bpmn:sequenceFlow id="F36" sourceRef="Task_HandoffCompliance" targetRef="End_HandedOffCompliance" />
+    <bpmn:sequenceFlow id="F15" name="Asks for a payment plan" sourceRef="Gw_Otherwise" targetRef="Task_LogPlanRequest" />
+    <bpmn:sequenceFlow id="F21" sourceRef="Task_CapturePromise" targetRef="Task_SavePromise" />
+    <bpmn:sequenceFlow id="F18" sourceRef="Task_LogNoAgreement" targetRef="End_Disengaged" />
+    <bpmn:sequenceFlow id="F19" sourceRef="Task_HandoffFlag" targetRef="End_HandedOff" />
+    <bpmn:sequenceFlow id="F20" sourceRef="Task_LogPlanRequest" targetRef="End_PlanRequest" />
+    <bpmn:sequenceFlow id="F22" sourceRef="Task_SavePromise" targetRef="Task_ConfirmPromise" />
+    <bpmn:sequenceFlow id="F23" sourceRef="Task_ConfirmPromise" targetRef="Task_CustomerConfirmation" />
+    <bpmn:sequenceFlow id="F24" sourceRef="Task_CustomerConfirmation" targetRef="Event_PromiseDue" />
+    <bpmn:sequenceFlow id="F25" sourceRef="Event_PromiseDue" targetRef="Gw_PromiseKept" />
+    <bpmn:sequenceFlow id="F26" name="Paid" sourceRef="Gw_PromiseKept" targetRef="Task_CloseCase" />
+    <bpmn:sequenceFlow id="F28" name="Not paid" sourceRef="Gw_PromiseKept" targetRef="Task_LogBrokenPromise" />
+    <bpmn:sequenceFlow id="F30" name="Part-paid" sourceRef="Gw_PromiseKept" targetRef="Task_ReviewPartPayment" />
+    <bpmn:sequenceFlow id="F27" sourceRef="Task_CloseCase" targetRef="End_Resolved" />
+    <bpmn:sequenceFlow id="F29" sourceRef="Task_LogBrokenPromise" targetRef="End_BackToQueue" />
+    <bpmn:sequenceFlow id="F31" sourceRef="Task_ReviewPartPayment" targetRef="End_PartPaid" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_ToBe">
+    <bpmndi:BPMNPlane id="BPMNPlane_ToBe" bpmnElement="Collaboration_ToBe">
+      <bpmndi:BPMNShape id="Shape_Participant_Phase1" bpmnElement="Participant_Phase1" isHorizontal="true">
+        <dc:Bounds x="150" y="60" width="2510" height="880" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Portal" bpmnElement="Lane_Portal" isHorizontal="true">
+        <dc:Bounds x="180" y="440" width="2480" height="500" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Representative" bpmnElement="Lane_Representative" isHorizontal="true">
+        <dc:Bounds x="180" y="200" width="2480" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Customer" bpmnElement="Lane_Customer" isHorizontal="true">
+        <dc:Bounds x="180" y="60" width="2480" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_FollowUpDue" bpmnElement="Start_FollowUpDue">
+        <dc:Bounds x="262" y="502" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="225" y="542" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_SurfaceCase" bpmnElement="Task_SurfaceCase">
+        <dc:Bounds x="365" y="480" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_OpenContact" bpmnElement="Task_OpenContact">
+        <dc:Bounds x="505" y="230" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_CustomerResponds" bpmnElement="Task_CustomerResponds">
+        <dc:Bounds x="645" y="90" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gw_Responded" bpmnElement="Gw_Responded" isMarkerVisible="true">
+        <dc:Bounds x="815" y="245" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="718" y="283" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_LogNoResponse" bpmnElement="Task_LogNoResponse" bioc:stroke="#6a1b9a" bioc:fill="#f3e5f5" color:background-color="#f3e5f5" color:border-color="#6a1b9a">
+        <dc:Bounds x="785" y="480" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_NoResponse" bpmnElement="End_NoResponse" bioc:stroke="#6a1b9a" bioc:fill="#f3e5f5" color:background-color="#f3e5f5" color:border-color="#6a1b9a">
+        <dc:Bounds x="962" y="632" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="932" y="672" width="95" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gw_RetryLimit" bpmnElement="Gw_RetryLimit" isMarkerVisible="true">
+        <dc:Bounds x="815" y="625" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="872" y="588" width="110" height="34" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_TeamLeaderReview" bpmnElement="Task_TeamLeaderReview" bioc:stroke="#1565c0" bioc:fill="#e3f2fd" color:background-color="#e3f2fd" color:border-color="#1565c0">
+        <dc:Bounds x="645" y="610" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_TeamLeaderReview" bpmnElement="End_TeamLeaderReview" bioc:stroke="#1565c0" bioc:fill="#e3f2fd" color:background-color="#e3f2fd" color:border-color="#1565c0">
+        <dc:Bounds x="542" y="632" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="505" y="566" width="110" height="60" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_VerifyIdentity" bpmnElement="Task_VerifyIdentity">
+        <dc:Bounds x="925" y="230" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gw_Verified" bpmnElement="Gw_Verified" isMarkerVisible="true">
+        <dc:Bounds x="1095" y="245" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1065" y="216" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_LogFailedVerification" bpmnElement="Task_LogFailedVerification" bioc:stroke="#6a1b9a" bioc:fill="#f3e5f5" color:background-color="#f3e5f5" color:border-color="#6a1b9a">
+        <dc:Bounds x="1065" y="480" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_VerificationFailed" bpmnElement="End_VerificationFailed" bioc:stroke="#6a1b9a" bioc:fill="#f3e5f5" color:background-color="#f3e5f5" color:border-color="#6a1b9a">
+        <dc:Bounds x="1102" y="632" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1142" y="632" width="95" height="53" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_DiscussOptions" bpmnElement="Task_DiscussOptions">
+        <dc:Bounds x="1205" y="230" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gw_AgreesToPay" bpmnElement="Gw_AgreesToPay" isMarkerVisible="true">
+        <dc:Bounds x="1375" y="245" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1345" y="209" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gw_Otherwise" bpmnElement="Gw_Otherwise" isMarkerVisible="true">
+        <dc:Bounds x="1375" y="355" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1188" y="333" width="110" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_CapturePromise" bpmnElement="Task_CapturePromise">
+        <dc:Bounds x="1625" y="230" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_LogNoAgreement" bpmnElement="Task_LogNoAgreement" bioc:stroke="#6a1b9a" bioc:fill="#f3e5f5" color:background-color="#f3e5f5" color:border-color="#6a1b9a">
+        <dc:Bounds x="1205" y="480" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Disengaged" bpmnElement="End_Disengaged" bioc:stroke="#6a1b9a" bioc:fill="#f3e5f5" color:background-color="#f3e5f5" color:border-color="#6a1b9a">
+        <dc:Bounds x="1242" y="632" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1282" y="632" width="95" height="53" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_HandoffFlag" bpmnElement="Task_HandoffFlag" bioc:stroke="#1565c0" bioc:fill="#e3f2fd" color:background-color="#e3f2fd" color:border-color="#1565c0">
+        <dc:Bounds x="1345" y="480" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_HandedOff" bpmnElement="End_HandedOff" bioc:stroke="#1565c0" bioc:fill="#e3f2fd" color:background-color="#e3f2fd" color:border-color="#1565c0">
+        <dc:Bounds x="1382" y="632" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1422" y="632" width="95" height="75" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_HandoffCompliance" bpmnElement="Task_HandoffCompliance" bioc:stroke="#1565c0" bioc:fill="#e3f2fd" color:background-color="#e3f2fd" color:border-color="#1565c0">
+        <dc:Bounds x="1485" y="480" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_HandedOffCompliance" bpmnElement="End_HandedOffCompliance" bioc:stroke="#1565c0" bioc:fill="#e3f2fd" color:background-color="#e3f2fd" color:border-color="#1565c0">
+        <dc:Bounds x="1522" y="632" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1562" y="632" width="95" height="120" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_LogPlanRequest" bpmnElement="Task_LogPlanRequest" bioc:stroke="#1565c0" bioc:fill="#e3f2fd" color:background-color="#e3f2fd" color:border-color="#1565c0">
+        <dc:Bounds x="1625" y="480" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_PlanRequest" bpmnElement="End_PlanRequest" bioc:stroke="#1565c0" bioc:fill="#e3f2fd" color:background-color="#e3f2fd" color:border-color="#1565c0">
+        <dc:Bounds x="1662" y="632" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1702" y="632" width="95" height="80" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_SavePromise" bpmnElement="Task_SavePromise">
+        <dc:Bounds x="1765" y="480" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_ConfirmPromise" bpmnElement="Task_ConfirmPromise" bioc:stroke="#b26a00" bioc:fill="#fff3cd" color:background-color="#fff3cd" color:border-color="#b26a00">
+        <dc:Bounds x="1905" y="480" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_CustomerConfirmation" bpmnElement="Task_CustomerConfirmation" bioc:stroke="#b26a00" bioc:fill="#fff3cd" color:background-color="#fff3cd" color:border-color="#b26a00">
+        <dc:Bounds x="1905" y="90" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Event_PromiseDue" bpmnElement="Event_PromiseDue">
+        <dc:Bounds x="2082" y="502" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2045" y="542" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gw_PromiseKept" bpmnElement="Gw_PromiseKept" isMarkerVisible="true">
+        <dc:Bounds x="2215" y="495" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2105" y="459" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_CloseCase" bpmnElement="Task_CloseCase">
+        <dc:Bounds x="2325" y="480" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Resolved" bpmnElement="End_Resolved" bioc:stroke="#2e7d32" bioc:fill="#e6f4ea" color:background-color="#e6f4ea" color:border-color="#2e7d32">
+        <dc:Bounds x="2502" y="502" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2465" y="542" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_LogBrokenPromise" bpmnElement="Task_LogBrokenPromise" bioc:stroke="#6a1b9a" bioc:fill="#f3e5f5" color:background-color="#f3e5f5" color:border-color="#6a1b9a">
+        <dc:Bounds x="2185" y="610" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_BackToQueue" bpmnElement="End_BackToQueue" bioc:stroke="#6a1b9a" bioc:fill="#f3e5f5" color:background-color="#f3e5f5" color:border-color="#6a1b9a">
+        <dc:Bounds x="2362" y="632" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2402" y="632" width="95" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_ReviewPartPayment" bpmnElement="Task_ReviewPartPayment" bioc:stroke="#6a1b9a" bioc:fill="#f3e5f5" color:background-color="#f3e5f5" color:border-color="#6a1b9a">
+        <dc:Bounds x="2185" y="340" width="110" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_PartPaid" bpmnElement="End_PartPaid" bioc:stroke="#6a1b9a" bioc:fill="#f3e5f5" color:background-color="#f3e5f5" color:border-color="#6a1b9a">
+        <dc:Bounds x="2362" y="362" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2402" y="362" width="95" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Ann_O1" bpmnElement="Ann_O1" bioc:stroke="#2e7d32" color:border-color="#2e7d32">
+        <dc:Bounds x="315" y="720" width="210" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Pain_O1" bpmnElement="Pain_O1" bioc:stroke="#c62828" color:border-color="#c62828">
+        <dc:Bounds x="315" y="825" width="210" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Ann_O4" bpmnElement="Ann_O4" bioc:stroke="#2e7d32" color:border-color="#2e7d32">
+        <dc:Bounds x="1015" y="720" width="210" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Pain_O4" bpmnElement="Pain_O4" bioc:stroke="#c62828" color:border-color="#c62828">
+        <dc:Bounds x="1015" y="825" width="210" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Ann_O5" bpmnElement="Ann_O5" bioc:stroke="#2e7d32" color:border-color="#2e7d32">
+        <dc:Bounds x="1295" y="720" width="230" height="95" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Pain_O5" bpmnElement="Pain_O5" bioc:stroke="#c62828" color:border-color="#c62828">
+        <dc:Bounds x="1295" y="825" width="210" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Ann_O2" bpmnElement="Ann_O2" bioc:stroke="#2e7d32" color:border-color="#2e7d32">
+        <dc:Bounds x="1715" y="720" width="210" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Pain_O2" bpmnElement="Pain_O2" bioc:stroke="#c62828" color:border-color="#c62828">
+        <dc:Bounds x="1715" y="825" width="210" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Ann_O3" bpmnElement="Ann_O3" bioc:stroke="#2e7d32" color:border-color="#2e7d32">
+        <dc:Bounds x="2275" y="720" width="210" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Pain_O3" bpmnElement="Pain_O3" bioc:stroke="#c62828" color:border-color="#c62828">
+        <dc:Bounds x="2275" y="825" width="210" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_N_Retry" bpmnElement="N_Retry" bioc:stroke="#555555" color:border-color="#555555">
+        <dc:Bounds x="735" y="720" width="210" height="115" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_N_AnyStep" bpmnElement="N_AnyStep" bioc:stroke="#555555" color:border-color="#555555">
+        <dc:Bounds x="205" y="235" width="295" height="195" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_N_SelfService" bpmnElement="N_SelfService" bioc:stroke="#555555" color:border-color="#555555">
+        <dc:Bounds x="215" y="75" width="400" height="95" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Leg_A0" bpmnElement="Leg_A0" bioc:stroke="#c62828" color:border-color="#c62828">
+        <dc:Bounds x="875" y="72" width="290" height="28" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Leg_A1" bpmnElement="Leg_A1" bioc:stroke="#2e7d32" color:border-color="#2e7d32">
+        <dc:Bounds x="875" y="104" width="290" height="28" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Leg_A2" bpmnElement="Leg_A2" bioc:stroke="#b26a00" color:border-color="#b26a00">
+        <dc:Bounds x="875" y="136" width="290" height="28" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Leg_A3" bpmnElement="Leg_A3">
+        <dc:Bounds x="875" y="168" width="290" height="28" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Leg_B0" bpmnElement="Leg_B0" bioc:stroke="#6a1b9a" color:border-color="#6a1b9a">
+        <dc:Bounds x="1185" y="72" width="310" height="28" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Leg_B1" bpmnElement="Leg_B1" bioc:stroke="#1565c0" color:border-color="#1565c0">
+        <dc:Bounds x="1185" y="104" width="310" height="28" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Leg_B2" bpmnElement="Leg_B2" bioc:stroke="#555555" color:border-color="#555555">
+        <dc:Bounds x="1185" y="136" width="310" height="28" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_F01" bpmnElement="F01">
+        <di:waypoint x="298" y="520" />
+        <di:waypoint x="365" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F02" bpmnElement="F02">
+        <di:waypoint x="475" y="520" />
+        <di:waypoint x="560" y="520" />
+        <di:waypoint x="560" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F03" bpmnElement="F03">
+        <di:waypoint x="615" y="270" />
+        <di:waypoint x="700" y="270" />
+        <di:waypoint x="700" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F04" bpmnElement="F04">
+        <di:waypoint x="755" y="130" />
+        <di:waypoint x="840" y="130" />
+        <di:waypoint x="840" y="245" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F05" bpmnElement="F05" bioc:stroke="#6a1b9a" color:border-color="#6a1b9a">
+        <di:waypoint x="840" y="295" />
+        <di:waypoint x="840" y="480" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="846" y="301" width="24" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F06" bpmnElement="F06">
+        <di:waypoint x="865" y="270" />
+        <di:waypoint x="925" y="270" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="871" y="246" width="31" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F07" bpmnElement="F07">
+        <di:waypoint x="1035" y="270" />
+        <di:waypoint x="1095" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F08" bpmnElement="F08" bioc:stroke="#6a1b9a" color:border-color="#6a1b9a">
+        <di:waypoint x="1120" y="295" />
+        <di:waypoint x="1120" y="480" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1126" y="301" width="24" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F09" bpmnElement="F09">
+        <di:waypoint x="1145" y="270" />
+        <di:waypoint x="1205" y="270" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1151" y="253" width="31" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F10" bpmnElement="F10">
+        <di:waypoint x="1315" y="270" />
+        <di:waypoint x="1375" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F11" bpmnElement="F11">
+        <di:waypoint x="1425" y="270" />
+        <di:waypoint x="1625" y="270" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1431" y="253" width="31" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F12" bpmnElement="F12">
+        <di:waypoint x="1400" y="295" />
+        <di:waypoint x="1400" y="355" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1402" y="306" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F13" bpmnElement="F13" bioc:stroke="#6a1b9a" color:border-color="#6a1b9a">
+        <di:waypoint x="1375" y="380" />
+        <di:waypoint x="1260" y="380" />
+        <di:waypoint x="1260" y="480" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1221" y="363" width="150" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F14" bpmnElement="F14" bioc:stroke="#1565c0" color:border-color="#1565c0">
+        <di:waypoint x="1400" y="405" />
+        <di:waypoint x="1400" y="480" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1270" y="400" width="130" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F15" bpmnElement="F15" bioc:stroke="#1565c0" color:border-color="#1565c0">
+        <di:waypoint x="1425" y="380" />
+        <di:waypoint x="1680" y="380" />
+        <di:waypoint x="1680" y="480" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1546" y="356" width="135" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F35" bpmnElement="F35" bioc:stroke="#1565c0" color:border-color="#1565c0">
+        <di:waypoint x="1425" y="380" />
+        <di:waypoint x="1540" y="380" />
+        <di:waypoint x="1540" y="480" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1548" y="392" width="110" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F36" bpmnElement="F36" bioc:stroke="#1565c0" color:border-color="#1565c0">
+        <di:waypoint x="1540" y="560" />
+        <di:waypoint x="1540" y="632" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F16" bpmnElement="F16" bioc:stroke="#6a1b9a" color:border-color="#6a1b9a">
+        <di:waypoint x="840" y="560" />
+        <di:waypoint x="840" y="625" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F32" bpmnElement="F32" bioc:stroke="#1565c0" color:border-color="#1565c0">
+        <di:waypoint x="815" y="650" />
+        <di:waypoint x="755" y="650" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="775" y="654" width="30" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F33" bpmnElement="F33" bioc:stroke="#6a1b9a" color:border-color="#6a1b9a">
+        <di:waypoint x="865" y="650" />
+        <di:waypoint x="962" y="650" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="875" y="654" width="24" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F34" bpmnElement="F34" bioc:stroke="#1565c0" color:border-color="#1565c0">
+        <di:waypoint x="645" y="650" />
+        <di:waypoint x="578" y="650" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F17" bpmnElement="F17" bioc:stroke="#6a1b9a" color:border-color="#6a1b9a">
+        <di:waypoint x="1120" y="560" />
+        <di:waypoint x="1120" y="632" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F18" bpmnElement="F18" bioc:stroke="#6a1b9a" color:border-color="#6a1b9a">
+        <di:waypoint x="1260" y="560" />
+        <di:waypoint x="1260" y="632" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F19" bpmnElement="F19" bioc:stroke="#1565c0" color:border-color="#1565c0">
+        <di:waypoint x="1400" y="560" />
+        <di:waypoint x="1400" y="632" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F20" bpmnElement="F20" bioc:stroke="#1565c0" color:border-color="#1565c0">
+        <di:waypoint x="1680" y="560" />
+        <di:waypoint x="1680" y="632" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F21" bpmnElement="F21">
+        <di:waypoint x="1735" y="270" />
+        <di:waypoint x="1820" y="270" />
+        <di:waypoint x="1820" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F22" bpmnElement="F22" bioc:stroke="#b26a00" color:border-color="#b26a00">
+        <di:waypoint x="1875" y="520" />
+        <di:waypoint x="1905" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F23" bpmnElement="F23" bioc:stroke="#b26a00" color:border-color="#b26a00">
+        <di:waypoint x="1960" y="480" />
+        <di:waypoint x="1960" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F24" bpmnElement="F24">
+        <di:waypoint x="2015" y="130" />
+        <di:waypoint x="2100" y="130" />
+        <di:waypoint x="2100" y="502" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F25" bpmnElement="F25">
+        <di:waypoint x="2118" y="520" />
+        <di:waypoint x="2215" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F26" bpmnElement="F26">
+        <di:waypoint x="2265" y="520" />
+        <di:waypoint x="2325" y="520" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2271" y="503" width="38" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F27" bpmnElement="F27">
+        <di:waypoint x="2435" y="520" />
+        <di:waypoint x="2502" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F28" bpmnElement="F28" bioc:stroke="#6a1b9a" color:border-color="#6a1b9a">
+        <di:waypoint x="2240" y="545" />
+        <di:waypoint x="2240" y="610" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2237" y="563" width="66" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F29" bpmnElement="F29" bioc:stroke="#6a1b9a" color:border-color="#6a1b9a">
+        <di:waypoint x="2295" y="650" />
+        <di:waypoint x="2362" y="650" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F30" bpmnElement="F30" bioc:stroke="#6a1b9a" color:border-color="#6a1b9a">
+        <di:waypoint x="2240" y="495" />
+        <di:waypoint x="2240" y="420" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2233" y="453" width="73" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F31" bpmnElement="F31" bioc:stroke="#6a1b9a" color:border-color="#6a1b9a">
+        <di:waypoint x="2295" y="380" />
+        <di:waypoint x="2362" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_Ann_O1" bpmnElement="Assoc_Ann_O1" bioc:stroke="#2e7d32" color:border-color="#2e7d32">
+        <di:waypoint x="420" y="720" />
+        <di:waypoint x="420" y="560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_Pain_O1" bpmnElement="Assoc_Pain_O1" bioc:stroke="#c62828" color:border-color="#c62828">
+        <di:waypoint x="420" y="825" />
+        <di:waypoint x="420" y="810" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_Ann_O4" bpmnElement="Assoc_Ann_O4" bioc:stroke="#2e7d32" color:border-color="#2e7d32">
+        <di:waypoint x="1120" y="720" />
+        <di:waypoint x="1120" y="668" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_Pain_O4" bpmnElement="Assoc_Pain_O4" bioc:stroke="#c62828" color:border-color="#c62828">
+        <di:waypoint x="1120" y="825" />
+        <di:waypoint x="1120" y="810" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_Ann_O5" bpmnElement="Assoc_Ann_O5" bioc:stroke="#2e7d32" color:border-color="#2e7d32">
+        <di:waypoint x="1400" y="720" />
+        <di:waypoint x="1400" y="668" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_Pain_O5" bpmnElement="Assoc_Pain_O5" bioc:stroke="#c62828" color:border-color="#c62828">
+        <di:waypoint x="1400" y="825" />
+        <di:waypoint x="1400" y="810" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_Ann_O2" bpmnElement="Assoc_Ann_O2" bioc:stroke="#2e7d32" color:border-color="#2e7d32">
+        <di:waypoint x="1820" y="720" />
+        <di:waypoint x="1820" y="560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_Pain_O2" bpmnElement="Assoc_Pain_O2" bioc:stroke="#c62828" color:border-color="#c62828">
+        <di:waypoint x="1820" y="825" />
+        <di:waypoint x="1820" y="810" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_Ann_O3" bpmnElement="Assoc_Ann_O3" bioc:stroke="#2e7d32" color:border-color="#2e7d32">
+        <di:waypoint x="2380" y="720" />
+        <di:waypoint x="2380" y="668" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_Pain_O3" bpmnElement="Assoc_Pain_O3" bioc:stroke="#c62828" color:border-color="#c62828">
+        <di:waypoint x="2380" y="825" />
+        <di:waypoint x="2380" y="810" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_N_Retry" bpmnElement="Assoc_N_Retry" bioc:stroke="#555555" color:border-color="#555555">
+        <di:waypoint x="840" y="720" />
+        <di:waypoint x="840" y="675" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

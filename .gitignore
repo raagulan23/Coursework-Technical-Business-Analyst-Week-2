@@ -18,3 +18,6 @@ Thumbs.db
 # Tool settings
 .vscode/
 .idea/
+
+# Local reference material (not a submission output)
+reference/
