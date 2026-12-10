@@ -20,7 +20,7 @@ Targets are not set yet. They are to be agreed with Gareth and baselined in Phas
 
 | Lane | Job in the flow |
 |---|---|
-| Customer | Receives contact, responds (or not), receives the optional confirmation |
+| Customer | Receives contact, responds (or not), receives the optional confirmation and due-date reminder |
 | Representative | Opens the case, contacts the customer, verifies identity by the existing bank check, discusses options, captures the promise, decides routing |
 | Smart-Recovery portal | Raises the reminder, surfaces status and next step, saves the structured promise, writes audit entries, creates hand-off flags, tracks the due date |
 
@@ -31,7 +31,7 @@ Targets are not set yet. They are to be agreed with Gareth and baselined in Phas
 3. Customer responds. Rep checks it is the right person and verifies identity (existing bank check).
 4. Rep discusses balance and options. Customer agrees to pay on a date, or asks to move an existing promise date.
 5. Rep captures or amends the promise: amount, date, channel (C2). Portal saves it, sets the follow-up and writes the audit entry (C2, C4a). An amendment is a new audit entry, so history is kept. Moving a promise date is therefore not an exception.
-6. Optional confirmation to the customer (C6, Should, first to drop).
+6. Optional confirmation and due-date reminder to the customer (C6, Should, first to drop).
 7. Portal waits for the due date and checks payment:
    - Paid: log and close (Resolved).
    - Part-paid: rep agrees the next step for the balance and logs it (C4a). The balance returns to the follow-up queue.
@@ -62,7 +62,7 @@ Context pack on every hand-off: reason, status, contact history, any promise on 
 
 **Contact pause (principle level):** every C5 hand-off, including payment claims, moves the case to "handed off, awaiting acceptance" and suppresses reminders and retries until the receiving function accepts. Broken promises, part-payments and no-response cases keep their reminders. The pause is configurable (consistent with R2). A configurable maximum hold escalates a case the receiving function never accepts: 1 working day to Gareth (collections side), 2 working days on the compliance side (assumption, Daniel's setting, delegate to be named). The exact vulnerable and bereaved rule is "confirm against policy", logged as a C5 dependency (owner Daniel).
 
-**Self-service is not in Phase 1.** Every journey is rep-initiated. The only customer touch is the optional outbound confirmation (C6, Should, first to drop) with a callback route. Self-service is a later consideration, left out deliberately.
+**Self-service is not in Phase 1.** Every journey is rep-initiated. The only customer touch is the optional outbound confirmation and due-date reminder (C6, Should, first to drop) with a callback route. Self-service is a later consideration, left out deliberately.
 
 ## Scope check
 
@@ -77,8 +77,10 @@ Signed off by Gareth (collections-side owner, retry rule, new status), Daniel (c
 
 Open items, carried as flagged assumptions so the backlog is not held up:
 
-- Compliance max-hold (2 working days) and Daniel's delegate.
-- Finance reconciliation owner for payment claims (Daniel to name).
+- Max-hold defaults (1 working day collections side, 2 compliance side) were confirmed by Gareth and Daniel as starting values, and remain assumptions to review, not policy. Daniel Okoye is the accountable owner; naming his delegate is a pre-go-live action.
+- Finance reconciliation for payment claims: accountable owner Daniel, who names the person who runs it before go-live.
 - Vulnerable-customer policy: name and location unconfirmed (C5 dependency, owner Daniel).
-- Collections max-hold (1 working day) and retry limits, reviewed against month-one data.
+- Collections max-hold (1 working day) and retry limits, confirmed by Gareth as starting defaults, reviewed against month-one data.
+- Hand-back or close by the receiving function: added to the backlog (RTE-03) after Gareth's review. The map ends at hand-off and is not redrawn.
+- Payment check on the due date: the portal asks the rep to record paid, part-paid or not paid (PRO-03). It pre-fills from the legacy database only if that exposes payment status (A1).
 - Any further gap notes from Gareth become reason codes, not new branches.
