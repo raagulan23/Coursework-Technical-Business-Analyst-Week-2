@@ -81,6 +81,6 @@ Open items, carried as flagged assumptions so the backlog is not held up:
 - Finance reconciliation for payment claims: accountable owner Daniel, who names the person who runs it before go-live.
 - Vulnerable-customer policy: name and location unconfirmed (C5 dependency, owner Daniel).
 - Collections max-hold (1 working day) and retry limits, confirmed by Gareth as starting defaults, reviewed against month-one data.
-- Hand-back or close by the receiving function: added to the backlog (RTE-03) after Gareth's review. The map ends at hand-off and is not redrawn.
+- Hand-back or close by the receiving function: added to the backlog (RTE-03) after Gareth's review. The map ends at hand-off and is not redrawn. RTE-03's To-Be step reads "Post-hand-off (not yet on the signed-off map, open item)", and the prototype annotation and the deck state the same gap.
 - Payment check on the due date: the portal asks the rep to record paid, part-paid or not paid (PRO-03). It pre-fills from the legacy database only if that exposes payment status (A1).
 - Any further gap notes from Gareth become reason codes, not new branches.
