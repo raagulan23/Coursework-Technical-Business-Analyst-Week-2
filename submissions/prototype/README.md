@@ -31,6 +31,31 @@ Display rule: the case queue and the verification screen show only the customer 
 - **Team leader view:** `signin.html` (sign in as team leader) > `weekly-summary.html` > `review-list.html`
 - **Exception, no role:** `signin.html` (sign in with no role) > `signin-no-role.html` > `signin.html`
 
+## Screens needed
+
+Planned before building. The portal is rep-led, so the landing page is the staff sign-in followed by the case queue.
+
+| Required screen | Prototype screen | Connects to |
+|---|---|---|
+| Landing page | `signin.html`, then `index.html` (case queue) | `verify.html`, `weekly-summary.html` (team leader), `signin-no-role.html` |
+| Identity verification | `verify.html` | `account.html`, or `verify-failed.html` |
+| Account summary | `account.html` | `next-action.html` |
+| Choose next action | `next-action.html` | `promise.html`, `handoff.html`, `no-response.html` |
+| Promise-to-pay and/or payment-plan flow | `promise.html` (a plan request goes to `handoff.html`) | `confirmation.html` |
+| Confirmation or next steps | `confirmation.html` | `index.html` |
+| Routed-to-representative or unsupported case | `handoff.html` | `index.html` |
+
+Added to cover the exception paths and the monitoring needs:
+
+| Screen | Why it is needed | Connects to |
+|---|---|---|
+| `verify-failed.html` | Failed verification or wrong person: log a reason and a follow-up, disclose nothing | `index.html` |
+| `no-response.html` | No response or abandoned contact: log the attempt and the next retry | `index.html` |
+| `promise-due.html` | Promise due: record paid, part-paid or not paid, or move the date | `index.html` |
+| `signin-no-role.html` | Signed in with no role: no access | `signin.html` |
+| `weekly-summary.html` | Team leader view of exception counts | `review-list.html` |
+| `review-list.html` | Cases behind each count, with age | `weekly-summary.html` |
+
 ## Screens and annotations
 
 Each screen's annotation is repeated here and shown at the bottom of the page.
@@ -40,7 +65,7 @@ Each screen's annotation is repeated here and shown at the bottom of the page.
 - **Screen:** Staff sign-in (landing page)
 - **Stories:** ACC-01
 - **Key data shown:** Username and password fields; demo credentials (fake, prototype only): rep sam.ahmed / demo-rep-1, team leader gareth.evans / demo-lead-1, user with no role alex.temp / demo-none-1
-- **Rule:** Each user signs in as an individual with no shared logins; this screen stands in for the bank's existing staff sign-in, which is reused, so it is not a new login build and sits before the mapped journey; reps open and update cases, team leaders also see the exception log and the review list, managers read the summary reports; every change records the user who made it; a user with no role sees no case data; there is no customer login in Phase 1
+- **Rule:** Each user signs in as an individual with no shared logins; this screen stands in for the bank's existing staff sign-in, which is reused, so it is not a new login build and sits before the mapped journey; reps open and update cases, team leaders also see the exception log and the review list, managers read the summary reports; receiving roles for each hand-off route (any team leader on the collections side; compliance side and Finance holders named by Daniel before go-live, flagged assumptions) see only the cases routed to their function and accept or hand back those cases (RTE-02, RTE-03); every change records the user who made it; a user with no role sees no case data; there is no customer login in Phase 1
 - **Next step:** The user signs in and lands on the view for their role
 - **Branch outcome:** Rep goes to the case queue (main path); team leader goes to the weekly exception summary; a user with no role goes to the no-role screen (exception path)
 
@@ -119,11 +144,11 @@ Each screen's annotation is repeated here and shown at the bottom of the page.
 ### 8. Routed to a team, hand-off (`handoff.html`)
 
 - **Screen:** Routed to a team (hand-off)
-- **Stories:** RTE-01, RTE-02
-- **Key data shown:** Reason code; the context pack (reason, status, contact history, promise on record, rep notes, whether identity was verified, what the customer has been told, vulnerability indicator entered by the rep); receiving owner; pause and maximum hold; audit entry
-- **Rule:** A reason code is required; raising the flag sets the status "handed off, awaiting acceptance" and writes an audit entry; reminders and retries are paused until the receiving function accepts (RTE-02); if not accepted within the maximum hold (1 working day collections side, confirmed by Gareth; 2 working days compliance side, confirmed by Daniel as the default; both flagged assumptions) it escalates to the accountable owner; a plan request is only logged and routed
-- **Next step:** Raise the hand-off. The receiving team's acceptance is recorded (RTE-02), but the receiving team's screen sits outside the rep portal and is not part of this prototype; after acceptance the case leaves the rep's reminders
-- **Branch outcome:** End of path "Handed off with context", owner Gareth Evans (collections), Daniel Okoye (compliance) or Finance (payment claims, owner named by Daniel Okoye); the later close or hand-back (RTE-03) is an open item, not yet on the signed-off map
+- **Stories:** RTE-01, RTE-02, ACC-01
+- **Key data shown:** Reason code; the context pack (reason, status, contact history, promise on record, rep notes, whether identity was verified, what the customer has been told, vulnerability indicator entered by the rep); receiving role and escalation owner; pause and maximum hold; audit entry
+- **Rule:** A reason code is required; raising the flag sets the status "handed off, awaiting acceptance" and writes an audit entry; reminders and retries are paused until a receiving-role user accepts (RTE-02); the receiving role is defined by function (any team leader on the collections side; compliance side and Finance holders are named by Daniel before go-live, flagged assumptions) and sees only the cases routed to its function (ACC-01); if not accepted within the maximum hold, set separately for each route (1 working day collections side, confirmed by Gareth; 2 working days compliance side, confirmed by Daniel as the default; 2 working days Finance, a flagged assumption) it escalates to the named fallback (Gareth for the collections side, Daniel for the compliance side and Finance, for now); a plan request is only logged and routed
+- **Next step:** Raise the hand-off. A receiving-role user accepts it and the acceptance is recorded with the accepted-by user (RTE-02), but the receiving role's screen is not part of this prototype; after acceptance the case leaves the rep's reminders
+- **Branch outcome:** End of path "Handed off with context", received by a team leader (collections side), the compliance-side receiving role or the Finance receiving role (holders named by Daniel Okoye); the later close or hand-back (RTE-03) is an open item, not yet on the signed-off map
 
 ### 9. Log contact result: no response (`no-response.html`)
 
@@ -156,15 +181,15 @@ Each screen's annotation is repeated here and shown at the bottom of the page.
 
 - **Screen:** Review list and exception log (team leader view)
 - **Stories:** REM-03, RTE-02, REP-01, ACC-01
-- **Key data shown:** Cases that reached the retry limit with their contact history; hand-offs not accepted within the maximum hold with owner and deadline; how long each case has been on the review list; the exception log by reason code with rep, date and status; sample rows only
-- **Rule:** After the last attempt with no response the case goes to the team-leader review list with its contact history; a hand-off not accepted within the maximum hold escalates to the accountable owner and shows in the weekly exception summary; every count in the weekly summary can be traced to the cases behind it; team leaders also see the exception log and the review list, which shows how long each case has been on it so a case sitting for days is visible
+- **Key data shown:** Cases that reached the retry limit with their contact history; hand-offs not accepted within the maximum hold with owner and deadline; how long each case has been on the review list; the exception log by reason code with rep, date, status and who accepted each hand-off; sample rows only
+- **Rule:** After the last attempt with no response the case goes to the team-leader review list with its contact history; a hand-off not accepted within the maximum hold escalates to the named fallback for its route and shows in the weekly exception summary; every count in the weekly summary can be traced to the cases behind it; team leaders also see the exception log, which shows who accepted each handed-off case so acceptance by whoever is free is visible, and the review list, which shows how long each case has been on it so a case sitting for days is visible
 - **Next step:** The team leader reviews the cases and chases the owner of any hand-off past its maximum hold
 - **Branch outcome:** None; this is a list. The decision a team leader takes on a case is outside this prototype
 
 ## Not shown in this prototype
 
 - Vulnerability indicator in the case queue (visible before the rep dials, with no balance): a later consideration, not a Phase 1 story and not shown on any queue row. It depends on a vulnerability flag existing in the legacy database and on Daniel Okoye's vulnerable-customer policy. In Phase 1 the rep enters the indicator in the hand-off context pack (RTE-01), and the hand-off pause is the only control.
-- Receiving-team acceptance screen (RTE-02): the portal records the acceptance, but the receiving team's view sits outside the rep portal and is not part of this prototype.
+- Receiving-role screen (RTE-02, RTE-03): receiving-role users (any team leader on the collections side; compliance side and Finance holders named by Daniel) accept, close or hand back in the portal under ACC-01, but their screen is not part of this prototype. The hand-off screen and the exception log show the result.
 - Customer-facing access (login, self-service link): a later consideration. It depends on an identity service, compliance approval and hardship routing, and is not needed to approve Phase 1.
 - Payment-plan selection: out of Phase 1. A plan request is logged and handed off (RTE-01).
 - Customer confirmation and due-date message (MSG-01): Should, first to drop.
@@ -177,7 +202,7 @@ Each screen's annotation is repeated here and shown at the bottom of the page.
 
 Walkthrough questions (text walkthrough with Gareth and Priya, 10 Dec 2026):
 
-- [x] Is any key step missing? Gareth: the path makes sense, with no missing step. Priya: one gap, where the receiving team accepts a case, now annotated as outside the rep portal.
+- [x] Is any key step missing? Gareth: the path makes sense, with no missing step. Priya: one gap, where the receiving team accepts a case, now covered by receiving roles in ACC-01 (the receiving role's own screen is not in this prototype).
 - [x] Does the exception path make operational sense? Gareth and Priya: yes. Gareth asked for a promise-past-due count, case age on the review list and a visible vulnerability indicator (the indicator is a later consideration).
 - [x] Would a representative have enough context if this case is routed? Gareth: yes, the verified flag, what the customer was told and the vulnerability indicator were what he wanted. Priya: the context pack is enough for a receiving team.
 
@@ -191,4 +216,6 @@ Walkthrough questions (text walkthrough with Gareth and Priya, 10 Dec 2026):
 | Only 1 working day confirmed; 2 working days compliance is Daniel's to confirm | Gareth, then Daniel | Hand-off screen, review list and annotation show 2 days as confirmed by Daniel as the default, a flagged assumption | RTE-02 wording corrected, no change to what is built |
 | "No balance before verification" should be a testable criterion | Priya | Queue annotation states it | REM-01: queue shows no balance or account details. EXC-01: test added for the unverified case |
 | Where does the receiving function accept a case? | Priya | Hand-off annotation and Not shown list say the receiving team's screen sits outside the rep portal | No change (RTE-02 records the acceptance) |
+| Who accepts a case, and who is the escalation owner? | Priya, then Gareth and Daniel (14:01 and 14:05) | Hand-off, sign-in and review-list annotations show receiving roles by function: any team leader on the collections side (Gareth escalation owner), compliance side and Finance holders named by Daniel. Exception log has an "Accepted by" column | ACC-01: three receiving roles by function, access only to routed cases. RTE-02: acceptance by the role, accepted-by in the audit entry, max-hold, pause and escalation owner as separate settings per route. RTE-03: hand-back reason mandatory. REP-01: accepted-by in the exception log. No re-estimate |
+| Finance route has no maximum hold | Daniel (14:06) | Maximum hold line on the hand-off screen shows Finance 2 working days as a flagged assumption | RTE-02: Finance default 2 working days, a flagged assumption that may prove shorter |
 | Count promises past due with no outcome recorded, because manual outcome entry may be skipped | Gareth | Row added to the weekly summary and its annotation | REP-01: new acceptance criterion, no re-estimate |

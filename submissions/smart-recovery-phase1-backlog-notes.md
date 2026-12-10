@@ -75,12 +75,13 @@ This is not screen order: the audit trail, data store, access and routing rules 
 
 ## Open items carried as assumptions
 
-- Max-hold defaults: 1 working day on the collections side is confirmed by Gareth; 2 working days on the compliance side is confirmed by Daniel as the default, with Daniel as the setting owner. Both remain flagged assumptions, not policy-derived figures. Daniel Okoye is the accountable owner; he names his delegate and the Finance person before go-live.
+- Max-hold defaults, set separately for each route: 1 working day on the collections side is confirmed by Gareth; 2 working days on the compliance side is confirmed by Daniel as the default, with Daniel as the setting owner; 2 working days for Finance is a flagged assumption that may prove shorter. None is a policy-derived figure. Escalation goes to a named fallback: Gareth (collections side), Daniel (compliance side and Finance, for now, as interim accountable owner).
+- Receiving roles (ACC-01): who accepts, closes or hands back a case is a role defined by function, not an individual. Collections side: any team leader, with the size of the team-leader pool a flagged assumption for Gareth to confirm. Compliance side and Finance reconciliation: holders named by Daniel before go-live (flagged assumptions). The accepted-by user is recorded in the audit entry and shown in the exception log.
 - Hand-back and close: after accepting, the receiving function can close a case or hand it back to the rep's queue (RTE-03, new status "handed back"). Gareth asked for this after the To-Be sign-off, so the map ends at hand-off. The map is not redrawn.
 - Age of cases on the team-leader review list (Gareth, Task 5 review) is now an acceptance criterion on REP-01. It is derived from the date a case entered the list, so there is no new data and no re-estimate.
 - Identity check: the name and location of the bank's documented check are unconfirmed, so the item list is a flagged assumption. Daniel accepts recording the items ticked (never the answers) with the user ID, time and check version.
 - Vulnerability flag: where it lives today and the policy for treating flagged customers are not known (Daniel). A queue indicator is a later consideration. In Phase 1 the rep enters the indicator in the hand-off context pack (RTE-01).
-- Finance reconciliation for payment claims: accountable owner Daniel, who names the person who runs it before go-live.
+- Finance reconciliation for payment claims: accountable owner Daniel (interim), who names the holder of the Finance receiving role before go-live (flagged assumption).
 - Vulnerable-customer policy: name and location unconfirmed (dependency on RTE-02, owner Daniel).
 - Whether payment status can be read from the legacy database (PRO-03 is rep entry, with the database as an optional pre-fill).
 - External owners still TBC: legacy database, internal notification route, staff identity service, outbound channel.
@@ -98,6 +99,10 @@ Raised in the prototype walkthrough with Gareth, Priya and Daniel. None changes 
 | PRO-01 | The verification record holds the items ticked (never the answers), user ID, time and check version | Daniel |
 | RTE-01 | The vulnerability indicator in the context pack is entered by the rep | Priya |
 | RTE-02 | Max-hold wording corrected: 1 working day confirmed by Gareth; 2 working days confirmed by Daniel as the default. Both are flagged assumptions | Gareth, Daniel |
+| ACC-01 | Three receiving roles defined by function (collections side held by any team leader; compliance side and Finance holders named by Daniel before go-live), each seeing only the cases routed to its function. Same points | Priya, Gareth, Daniel |
+| RTE-02 | Acceptance is by a receiving-role user, with the accepted-by user ID in the audit entry. Max-hold, pause and escalation owner are separate settings per route. Finance default 2 working days (flagged assumption). Escalation goes to a named fallback (Gareth for the collections side, Daniel for the compliance side and Finance, for now) | Gareth, Daniel |
+| RTE-03 | Hand-back reason is mandatory, and close and hand-back are done by the receiving role | Daniel |
+| REP-01 | New criterion: the exception log shows who accepted each handed-off case. Third small criterion derived from existing audit and date data, so no re-estimate | Gareth |
 
 Not added to the backlog: a vulnerability indicator in the case queue (a later consideration; no known legacy flag or policy).
 

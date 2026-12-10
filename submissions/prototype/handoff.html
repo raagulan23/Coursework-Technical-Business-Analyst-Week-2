@@ -9,7 +9,7 @@
 <body>
   <header class="app-bar">
     <div class="brand"><strong>Smart-Recovery</strong><span class="tag">Phase 1 prototype, rep-led</span></div>
-    <div class="user"><span>Sam Ahmed (rep-0142)</span><span class="pill pill-neutral">Role: Rep</span></div>
+    <div class="user"><span>Sam Ahmed (rep-0142)</span><span class="pill pill-neutral">Role: Rep</span><a href="signin.html">Sign out</a></div>
   </header>
   <main>
     <nav aria-label="Journey">
@@ -73,9 +73,9 @@
     <div class="card">
       <p class="card-title">What happens next</p>
       <dl class="kv">
-        <dt>Receiving owner</dt><dd>Gareth Evans (collections side)</dd>
+        <dt>Receiving role</dt><dd>Team leader (collections side). Escalation owner: Gareth Evans</dd>
         <dt>Contact</dt><dd><span class="pill pill-paused">Paused</span> No reminders or retries while awaiting acceptance</dd>
-        <dt>Maximum hold</dt><dd>1 working day. If not accepted, it escalates to Gareth Evans and shows in the weekly exception summary. (Compliance side: 2 working days, confirmed by Daniel Okoye as the default, a flagged assumption.)</dd>
+        <dt>Maximum hold</dt><dd>1 working day (collections side, confirmed by Gareth). If not accepted, it escalates to Gareth Evans and shows in the weekly exception summary. (Compliance side and Finance: 2 working days each, flagged assumptions. Daniel Okoye confirmed the compliance default, and the Finance value may prove shorter. Each route has its own setting.)</dd>
       </dl>
       <div class="audit">Audit entry: hand-off, reason Hardship, status changed to "handed off, awaiting acceptance", rep-0142, 10 Dec 10:12</div>
       <div class="actions">
@@ -84,17 +84,17 @@
       </div>
     </div>
 
-    <div class="not-shown">After the receiving team accepts, it can close the case or hand it back to the rep's follow-up queue with a reason (RTE-03, new status "Handed back", no new queue). This step is post-hand-off and not yet on the signed-off To-Be map (open item).</div>
+    <div class="not-shown">After a receiving-role user accepts, they can close the case or hand it back to the rep's follow-up queue with a mandatory reason (RTE-03, new status "Handed back", no new queue). This step is post-hand-off and not yet on the signed-off To-Be map (open item).</div>
 
     <details class="annotation" open>
       <summary>Annotation (prototype notes, not part of the portal)</summary>
       <table>
         <tr><th>Screen</th><td>Routed to a team (hand-off)</td></tr>
-        <tr><th>Stories</th><td><span class="story-chip">RTE-01</span> <span class="story-chip">RTE-02</span></td></tr>
-        <tr><th>Key data shown</th><td>Reason code; the context pack (reason, status, contact history, promise on record, rep notes, whether identity was verified, what the customer has been told, vulnerability indicator entered by the rep); receiving owner; pause and maximum hold; audit entry</td></tr>
-        <tr><th>Rule</th><td>A reason code is required; raising the flag sets the status "handed off, awaiting acceptance" and writes an audit entry; reminders and retries are paused until the receiving function accepts (RTE-02); if not accepted within the maximum hold (1 working day collections side, confirmed by Gareth; 2 working days compliance side, confirmed by Daniel as the default; both flagged assumptions) it escalates to the accountable owner; a plan request is only logged and routed</td></tr>
-        <tr><th>Next step</th><td>Raise the hand-off. The receiving team's acceptance is recorded (RTE-02), but the receiving team's screen sits outside the rep portal and is not part of this prototype; after acceptance the case leaves the rep's reminders</td></tr>
-        <tr><th>Branch outcome</th><td>End of path "Handed off with context", owner Gareth Evans (collections), Daniel Okoye (compliance) or Finance (payment claims, owner named by Daniel Okoye); the later close or hand-back (RTE-03) is an open item, not yet on the signed-off map</td></tr>
+        <tr><th>Stories</th><td><span class="story-chip">RTE-01</span> <span class="story-chip">RTE-02</span> <span class="story-chip">ACC-01</span></td></tr>
+        <tr><th>Key data shown</th><td>Reason code; the context pack (reason, status, contact history, promise on record, rep notes, whether identity was verified, what the customer has been told, vulnerability indicator entered by the rep); receiving role and escalation owner; pause and maximum hold; audit entry</td></tr>
+        <tr><th>Rule</th><td>A reason code is required; raising the flag sets the status "handed off, awaiting acceptance" and writes an audit entry; reminders and retries are paused until a receiving-role user accepts (RTE-02); the receiving role is defined by function (any team leader on the collections side; compliance side and Finance holders are named by Daniel before go-live, flagged assumptions) and sees only the cases routed to its function (ACC-01); if not accepted within the maximum hold, set separately for each route (1 working day collections side, confirmed by Gareth; 2 working days compliance side, confirmed by Daniel as the default; 2 working days Finance, a flagged assumption) it escalates to the named fallback (Gareth for the collections side, Daniel for the compliance side and Finance, for now); a plan request is only logged and routed</td></tr>
+        <tr><th>Next step</th><td>Raise the hand-off. A receiving-role user accepts it and the acceptance is recorded with the accepted-by user (RTE-02), but the receiving role's screen is not part of this prototype; after acceptance the case leaves the rep's reminders</td></tr>
+        <tr><th>Branch outcome</th><td>End of path "Handed off with context", received by a team leader (collections side), the compliance-side receiving role or the Finance receiving role (holders named by Daniel Okoye); the later close or hand-back (RTE-03) is an open item, not yet on the signed-off map</td></tr>
       </table>
     </details>
   </main>

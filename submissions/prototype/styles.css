@@ -58,6 +58,7 @@ a { color: var(--accent); }
 .app-bar .brand strong { font-size: 1.1rem; letter-spacing: 0.01em; }
 .app-bar .tag { font-size: 0.75rem; background: rgba(255,255,255,0.14); padding: 2px 10px; border-radius: 999px; }
 .app-bar .user { display: flex; align-items: center; gap: 12px; font-size: 0.95rem; }
+.app-bar .user a { color: #fff; text-decoration: underline; }
 .app-bar .pill { background: rgba(255,255,255,0.16); color: #fff; }
 footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: var(--s2) var(--s2) var(--s3); }
 
