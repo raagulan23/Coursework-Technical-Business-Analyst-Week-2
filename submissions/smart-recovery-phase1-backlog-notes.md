@@ -75,13 +75,31 @@ This is not screen order: the audit trail, data store, access and routing rules 
 
 ## Open items carried as assumptions
 
-- Max-hold defaults (1 working day collections side, 2 compliance side) were confirmed by Gareth and Daniel as starting values. They remain assumptions to review, not policy. Daniel Okoye is the accountable owner; he names his delegate and the Finance person before go-live.
+- Max-hold defaults: 1 working day on the collections side is confirmed by Gareth; 2 working days on the compliance side is confirmed by Daniel as the default, with Daniel as the setting owner. Both remain flagged assumptions, not policy-derived figures. Daniel Okoye is the accountable owner; he names his delegate and the Finance person before go-live.
 - Hand-back and close: after accepting, the receiving function can close a case or hand it back to the rep's queue (RTE-03, new status "handed back"). Gareth asked for this after the To-Be sign-off, so the map ends at hand-off. The map is not redrawn.
-- Age of cases on the team-leader review list is a nice-to-have (noted on REP-01), not in the criteria.
+- Age of cases on the team-leader review list (Gareth, Task 5 review) is now an acceptance criterion on REP-01. It is derived from the date a case entered the list, so there is no new data and no re-estimate.
+- Identity check: the name and location of the bank's documented check are unconfirmed, so the item list is a flagged assumption. Daniel accepts recording the items ticked (never the answers) with the user ID, time and check version.
+- Vulnerability flag: where it lives today and the policy for treating flagged customers are not known (Daniel). A queue indicator is a later consideration. In Phase 1 the rep enters the indicator in the hand-off context pack (RTE-01).
 - Finance reconciliation for payment claims: accountable owner Daniel, who names the person who runs it before go-live.
 - Vulnerable-customer policy: name and location unconfirmed (dependency on RTE-02, owner Daniel).
 - Whether payment status can be read from the legacy database (PRO-03 is rep entry, with the database as an optional pre-fill).
 - External owners still TBC: legacy database, internal notification route, staff identity service, outbound channel.
+
+## Changes after the Task 5 review
+
+Raised in the prototype walkthrough with Gareth, Priya and Daniel. None changes the story points (total 65, Must 52, Should 13).
+
+| Story | Change | Raised by |
+|---|---|---|
+| REP-01 | New criterion: the team-leader review list shows how long each case has been on it | Gareth |
+| REP-01 | New criterion: the summary shows promises past due with no outcome recorded, because PRO-03 outcome entry is manual | Gareth |
+| REM-01 | New criterion: the case queue shows only name, status and follow-up date, with no balance or account details | Priya |
+| EXC-01 | Criterion made testable: opening a case before the check is recorded shows no balance or account details | Priya |
+| PRO-01 | The verification record holds the items ticked (never the answers), user ID, time and check version | Daniel |
+| RTE-01 | The vulnerability indicator in the context pack is entered by the rep | Priya |
+| RTE-02 | Max-hold wording corrected: 1 working day confirmed by Gareth; 2 working days confirmed by Daniel as the default. Both are flagged assumptions | Gareth, Daniel |
+
+Not added to the backlog: a vulnerability indicator in the case queue (a later consideration; no known legacy flag or policy).
 
 ## Story index
 

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart-Recovery | No role assigned</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-bar">
+    <div class="brand"><strong>Smart-Recovery</strong><span class="tag">Phase 1 prototype, rep-led</span></div>
+    <div class="user"><span>Alex Temp</span><span class="pill pill-neutral">Role: none</span></div>
+  </header>
+  <main>
+    <div class="narrow">
+      <h1>No role assigned</h1>
+      <div class="banner banner-error">You are signed in, but your account has no role in Smart-Recovery. No case data is shown.</div>
+      <div class="card">
+        <dl class="kv">
+          <dt>Signed in as</dt><dd>alex.temp</dd>
+          <dt>Role</dt><dd><span class="pill pill-danger">None</span></dd>
+          <dt>Case data</dt><dd>Not shown</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn btn-primary" href="signin.html">Back to sign-in</a>
+        </div>
+      </div>
+      <p><span class="pill pill-ok">End of path: no case data shown</span></p>
+    </div>
+
+    <details class="annotation" open>
+      <summary>Annotation (prototype notes, not part of the portal)</summary>
+      <table>
+        <tr><th>Screen</th><td>Signed in with no role (exception path)</td></tr>
+        <tr><th>Stories</th><td><span class="story-chip">ACC-01</span></td></tr>
+        <tr><th>Key data shown</th><td>The username, the role (none) and a message; no case, account or summary data</td></tr>
+        <tr><th>Rule</th><td>A user with no role sees no case data</td></tr>
+        <tr><th>Next step</th><td>Back to sign-in</td></tr>
+        <tr><th>Branch outcome</th><td>End of path "No case data shown"</td></tr>
+      </table>
+    </details>
+  </main>
+  <footer>Prototype with fake data. No backend.</footer>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart-Recovery | Hand off to a team</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-bar">
+    <div class="brand"><strong>Smart-Recovery</strong><span class="tag">Phase 1 prototype, rep-led</span></div>
+    <div class="user"><span>Sam Ahmed (rep-0142)</span><span class="pill pill-neutral">Role: Rep</span></div>
+  </header>
+  <main>
+    <nav aria-label="Journey">
+      <ol class="stepper branch">
+        <li class="done">Case queue</li>
+        <li class="done">Verify identity</li>
+        <li class="done">Account</li>
+        <li class="current">Next action</li>
+        <li class="upcoming">Promise to pay</li>
+        <li class="upcoming">Confirmation</li>
+      </ol>
+    </nav>
+
+    <h1>Hand off to a team</h1>
+    <p class="purpose">Ms J. Carter. Route the case with everything the receiving team needs, so nobody asks the customer again.</p>
+
+    <div class="card">
+      <div class="field">
+        <label for="reason">Reason code</label>
+        <select id="reason" required>
+          <optgroup label="Collections side (owner: Gareth Evans)">
+            <option selected>Hardship</option>
+            <option>Vulnerability</option>
+            <option>Bereavement</option>
+            <option>Plan request</option>
+          </optgroup>
+          <optgroup label="Compliance side (owner: Daniel Okoye)">
+            <option>Dispute (including a disputed overpayment)</option>
+            <option>Legal</option>
+            <option>Suspected fraud (customer-reported)</option>
+          </optgroup>
+          <optgroup label="Payment claim (Finance, owner named by Daniel Okoye)">
+            <option>Payment claim: already paid, duplicate or over-deduction</option>
+          </optgroup>
+        </select>
+        <div class="hint">A reason code is required.</div>
+      </div>
+      <div class="banner banner-info">If the reason is Plan request: no plan is offered or calculated. The request is logged and routed to Gareth's team.</div>
+      <div class="field">
+        <label for="notes">Rep notes</label>
+        <textarea id="notes">Customer reports losing their job in November and cannot meet the £100 promise.</textarea>
+      </div>
+      <div class="field">
+        <label class="check"><input type="checkbox" checked> Vulnerability indicator: customer reports financial difficulty</label>
+      </div>
+    </div>
+
+    <div class="card context-pack">
+      <dl class="kv">
+        <dt>Reason</dt><dd>Hardship</dd>
+        <dt>Status</dt><dd>Promise broken, becoming <span class="pill pill-paused">Handed off, awaiting acceptance</span></dd>
+        <dt>Contact history</dt><dd>1 Dec phone: promise of £100 agreed. 8 Dec: £100 not received. 10 Dec phone: customer called and reported job loss.</dd>
+        <dt>Promise on record</dt><dd>£100.00 due 8 Dec, not received</dd>
+        <dt>Rep notes</dt><dd>Customer reports losing their job in November and cannot meet the £100 promise.</dd>
+        <dt>Identity verified</dt><dd>Yes, recorded by rep-0142, 10 Dec 10:05</dd>
+        <dt>Told to the customer</dt><dd>The case will be reviewed by the collections team and contact is paused until then.</dd>
+        <dt>Vulnerability indicator</dt><dd>Yes: financial difficulty, with the reason and contact history above</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <p class="card-title">What happens next</p>
+      <dl class="kv">
+        <dt>Receiving owner</dt><dd>Gareth Evans (collections side)</dd>
+        <dt>Contact</dt><dd><span class="pill pill-paused">Paused</span> No reminders or retries while awaiting acceptance</dd>
+        <dt>Maximum hold</dt><dd>1 working day. If not accepted, it escalates to Gareth Evans and shows in the weekly exception summary. (Compliance side: 2 working days, confirmed by Daniel Okoye as the default, a flagged assumption.)</dd>
+      </dl>
+      <div class="audit">Audit entry: hand-off, reason Hardship, status changed to "handed off, awaiting acceptance", rep-0142, 10 Dec 10:12</div>
+      <div class="actions">
+        <a class="btn btn-primary" href="index.html">Raise hand-off</a>
+        <a class="btn btn-secondary" href="next-action.html">Back</a>
+      </div>
+    </div>
+
+    <div class="not-shown">After the receiving team accepts, it can close the case or hand it back to the rep's follow-up queue with a reason (RTE-03, new status "Handed back", no new queue). This step is post-hand-off and not yet on the signed-off To-Be map (open item).</div>
+
+    <details class="annotation" open>
+      <summary>Annotation (prototype notes, not part of the portal)</summary>
+      <table>
+        <tr><th>Screen</th><td>Routed to a team (hand-off)</td></tr>
+        <tr><th>Stories</th><td><span class="story-chip">RTE-01</span> <span class="story-chip">RTE-02</span></td></tr>
+        <tr><th>Key data shown</th><td>Reason code; the context pack (reason, status, contact history, promise on record, rep notes, whether identity was verified, what the customer has been told, vulnerability indicator entered by the rep); receiving owner; pause and maximum hold; audit entry</td></tr>
+        <tr><th>Rule</th><td>A reason code is required; raising the flag sets the status "handed off, awaiting acceptance" and writes an audit entry; reminders and retries are paused until the receiving function accepts (RTE-02); if not accepted within the maximum hold (1 working day collections side, confirmed by Gareth; 2 working days compliance side, confirmed by Daniel as the default; both flagged assumptions) it escalates to the accountable owner; a plan request is only logged and routed</td></tr>
+        <tr><th>Next step</th><td>Raise the hand-off. The receiving team's acceptance is recorded (RTE-02), but the receiving team's screen sits outside the rep portal and is not part of this prototype; after acceptance the case leaves the rep's reminders</td></tr>
+        <tr><th>Branch outcome</th><td>End of path "Handed off with context", owner Gareth Evans (collections), Daniel Okoye (compliance) or Finance (payment claims, owner named by Daniel Okoye); the later close or hand-back (RTE-03) is an open item, not yet on the signed-off map</td></tr>
+      </table>
+    </details>
+  </main>
+  <footer>Prototype with fake data. No backend.</footer>
+</body>
+</html>

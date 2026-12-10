@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart-Recovery | Promise due</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-bar">
+    <div class="brand"><strong>Smart-Recovery</strong><span class="tag">Phase 1 prototype, rep-led</span></div>
+    <div class="user"><span>Sam Ahmed (rep-0142)</span><span class="pill pill-neutral">Role: Rep</span></div>
+  </header>
+  <main>
+    <nav aria-label="Journey">
+      <ol class="stepper">
+        <li class="done">Case queue</li>
+        <li class="done">Verify identity</li>
+        <li class="done">Account</li>
+        <li class="done">Next action</li>
+        <li class="current">Promise to pay</li>
+        <li class="upcoming">Confirmation</li>
+      </ol>
+    </nav>
+
+    <h1>Promise due: record the outcome</h1>
+    <p class="purpose">Mrs L. Okafor. The promise falls due today.</p>
+
+    <div class="card">
+      <dl class="kv">
+        <dt>Customer</dt><dd>Mrs L. Okafor</dd>
+        <dt>Promise</dt><dd>£86.50 by 10 Dec 2026</dd>
+        <dt>Status</dt><dd><span class="pill pill-warn">Promise made</span></dd>
+      </dl>
+      <div class="audit">Promise recorded by rep-0142, 9 Dec 14:20, against a recorded identity check</div>
+    </div>
+
+    <div class="card">
+      <p class="card-title">Outcome on the due date</p>
+      <div class="field">
+        <label class="check"><input type="radio" name="outcome" checked> Paid in full</label>
+        <label class="check"><input type="radio" name="outcome"> Part-paid</label>
+        <label class="check"><input type="radio" name="outcome"> Not paid</label>
+      </div>
+      <div class="field">
+        <label for="received">Amount received (part-paid only, £)</label>
+        <input type="number" id="received" value="40.00" step="0.01">
+      </div>
+      <div class="field">
+        <label for="balance">Next step for the balance (part-paid only)</label>
+        <input type="text" id="balance" value="Call again on 17 Dec for the remaining £46.50">
+      </div>
+      <div class="hint">In Phase 1 the rep records the outcome by hand, one tap on the due date. The portal does not check payment itself. Pre-filling it from the legacy database is an optional shortcut that depends on that database exposing payment status, and is not shown here.</div>
+
+      <table class="table">
+        <thead><tr><th>Outcome</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td>Paid in full</td><td>The case is closed as resolved and reminders stop</td></tr>
+          <tr><td>Part-paid</td><td>The balance returns to the follow-up queue with a new date</td></tr>
+          <tr><td>Not paid</td><td>The broken promise is logged, the next follow-up is set automatically and reminders continue; the case is not paused</td></tr>
+        </tbody>
+      </table>
+      <div class="audit">Audit entry: outcome recorded by rep-0142, 10 Dec 10:30</div>
+      <div class="actions">
+        <a class="btn btn-primary" href="index.html">Save outcome</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="card-title">Customer asks to move the date</p>
+      <div class="field">
+        <label for="newdate">New promise date</label>
+        <input type="date" id="newdate" value="2026-12-14">
+        <div class="hint">The original promise (£86.50, 10 Dec) and every earlier date stay visible in the case history.</div>
+      </div>
+      <div class="audit">Audit entry: promise date changed 10 Dec to 14 Dec, rep-0142, 10 Dec 10:32</div>
+      <div class="actions">
+        <a class="btn btn-secondary" href="index.html">Save new date</a>
+      </div>
+    </div>
+    <p><a class="back" href="index.html">Back to case queue</a></p>
+
+    <details class="annotation" open>
+      <summary>Annotation (prototype notes, not part of the portal)</summary>
+      <table>
+        <tr><th>Screen</th><td>Promise due: record the outcome, or move the date</td></tr>
+        <tr><th>Stories</th><td><span class="story-chip">PRO-03</span> <span class="story-chip">PRO-02</span></td></tr>
+        <tr><th>Key data shown</th><td>The promise on record, the three outcomes, amount received and next step for a part-payment, the new promise date, audit entries</td></tr>
+        <tr><th>Rule</th><td>On the due date the rep records paid in full, part-paid or not paid by hand (the portal does not check payment itself; a pre-fill from the legacy database is optional and depends on it exposing payment status); paid in full closes the case as resolved and stops reminders; part-paid records the amount and returns the balance to the queue with a new date; not paid logs the broken promise, sets the next follow-up and keeps reminders going; moving a date keeps the original and every earlier date; each change writes an audit entry</td></tr>
+        <tr><th>Next step</th><td>Save the outcome, or save the new date</td></tr>
+        <tr><th>Branch outcome</th><td>Paid: resolved. Part-paid or not paid: back to the follow-up queue. Moved date: reminder moves to the new date</td></tr>
+      </table>
+    </details>
+  </main>
+  <footer>Prototype with fake data. No backend.</footer>
+</body>
+</html>

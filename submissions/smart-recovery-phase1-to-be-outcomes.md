@@ -77,10 +77,10 @@ Signed off by Gareth (collections-side owner, retry rule, new status), Daniel (c
 
 Open items, carried as flagged assumptions so the backlog is not held up:
 
-- Max-hold defaults (1 working day collections side, 2 compliance side) were confirmed by Gareth and Daniel as starting values, and remain assumptions to review, not policy. Daniel Okoye is the accountable owner; naming his delegate is a pre-go-live action.
+- Max-hold defaults: 1 working day on the collections side is confirmed by Gareth; 2 working days on the compliance side is confirmed by Daniel as the default, with Daniel as the setting owner. Both remain flagged assumptions, not policy-derived figures. Daniel Okoye is the accountable owner; naming his delegate is a pre-go-live action.
 - Finance reconciliation for payment claims: accountable owner Daniel, who names the person who runs it before go-live.
 - Vulnerable-customer policy: name and location unconfirmed (C5 dependency, owner Daniel).
 - Collections max-hold (1 working day) and retry limits, confirmed by Gareth as starting defaults, reviewed against month-one data.
 - Hand-back or close by the receiving function: added to the backlog (RTE-03) after Gareth's review. The map ends at hand-off and is not redrawn. RTE-03's To-Be step reads "Post-hand-off (not yet on the signed-off map, open item)", and the prototype annotation and the deck state the same gap.
-- Payment check on the due date: the portal asks the rep to record paid, part-paid or not paid (PRO-03). It pre-fills from the legacy database only if that exposes payment status (A1).
+- Payment check on the due date: the rep records paid, part-paid or not paid by hand (PRO-03), so Phase 1 does not check payment automatically. It pre-fills from the legacy database only if that exposes payment status (A1).
 - Any further gap notes from Gareth become reason codes, not new branches.

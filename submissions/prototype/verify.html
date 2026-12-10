@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart-Recovery | Verify identity</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-bar">
+    <div class="brand"><strong>Smart-Recovery</strong><span class="tag">Phase 1 prototype, rep-led</span></div>
+    <div class="user"><span>Sam Ahmed (rep-0142)</span><span class="pill pill-neutral">Role: Rep</span></div>
+  </header>
+  <main>
+    <nav aria-label="Journey">
+      <ol class="stepper">
+        <li class="done">Case queue</li>
+        <li class="current">Verify identity</li>
+        <li class="upcoming">Account</li>
+        <li class="upcoming">Next action</li>
+        <li class="upcoming">Promise to pay</li>
+        <li class="upcoming">Confirmation</li>
+      </ol>
+    </nav>
+
+    <h1>Verify identity</h1>
+    <p class="purpose">Confirm the customer using the bank's existing identity check before any account details are shown.</p>
+
+    <div class="card">
+      <dl class="kv">
+        <dt>Customer</dt><dd>Ms J. Carter</dd>
+        <dt>Status</dt><dd><span class="pill pill-danger">Promise broken</span></dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <p class="card-title">Existing bank identity check</p>
+      <p>Complete the bank's existing check by phone, then tick each item you completed. The portal records which items were ticked, never the customer's answers, and does not verify customers itself.</p>
+      <div class="field">
+        <label class="check"><input type="checkbox" checked> Full name confirmed</label>
+        <label class="check"><input type="checkbox" checked> Date of birth confirmed</label>
+        <label class="check"><input type="checkbox" checked> Postcode confirmed</label>
+        <label class="check"><input type="checkbox" checked> One account detail confirmed</label>
+        <div class="hint">Example items. The real list is taken from the bank's documented check, whose name and location are unconfirmed. Daniel Okoye has accepted recording the items ticked, never the answers, with the user ID, time and check version.</div>
+      </div>
+      <div class="audit">Will record: items ticked (4 of 4), check version 1 (example), rep-0142, 10 Dec 10:05</div>
+    </div>
+
+    <div class="banner banner-info">No account details are shown until verification is recorded.</div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="account.html">Verified, open account</a>
+      <a class="btn btn-danger-outline" href="verify-failed.html">Could not verify, or wrong person</a>
+    </div>
+    <p><a class="back" href="index.html">Back to case queue</a></p>
+
+    <div class="not-shown">No customer login or identity service in Phase 1. Verification is the rep's recorded check.</div>
+
+    <details class="annotation" open>
+      <summary>Annotation (prototype notes, not part of the portal)</summary>
+      <table>
+        <tr><th>Screen</th><td>Identity verification</td></tr>
+        <tr><th>Stories</th><td><span class="story-chip">PRO-01</span> <span class="story-chip">EXC-01</span></td></tr>
+        <tr><th>Key data shown</th><td>Customer name and case status only; the checklist of the bank's existing check items (examples, to be replaced by the bank's documented check); the items ticked, the check version, rep user ID and time that will be recorded</td></tr>
+        <tr><th>Rule</th><td>The rep completes the bank's existing identity check by phone and ticks each item done; the portal records which items were ticked with the user ID, time and check version, never the customer's answers, and does not verify the customer itself; no account details are shown until the check is recorded; no customer login is involved</td></tr>
+        <tr><th>Next step</th><td>Verified goes to the account summary</td></tr>
+        <tr><th>Branch outcome</th><td>Could not verify, or wrong person, goes to the failed-verification screen (exception path)</td></tr>
+      </table>
+    </details>
+  </main>
+  <footer>Prototype with fake data. No backend.</footer>
+</body>
+</html>

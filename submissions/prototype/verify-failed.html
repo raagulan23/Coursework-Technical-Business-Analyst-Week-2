@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart-Recovery | Verification failed or wrong person</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-bar">
+    <div class="brand"><strong>Smart-Recovery</strong><span class="tag">Phase 1 prototype, rep-led</span></div>
+    <div class="user"><span>Sam Ahmed (rep-0142)</span><span class="pill pill-neutral">Role: Rep</span></div>
+  </header>
+  <main>
+    <nav aria-label="Journey">
+      <ol class="stepper branch">
+        <li class="done">Case queue</li>
+        <li class="current">Verify identity</li>
+        <li class="upcoming">Account</li>
+        <li class="upcoming">Next action</li>
+        <li class="upcoming">Promise to pay</li>
+        <li class="upcoming">Confirmation</li>
+      </ol>
+    </nav>
+
+    <h1>Verification failed or wrong person</h1>
+    <p class="purpose">Log the outcome and set the next follow-up so the case is not dropped.</p>
+
+    <div class="banner banner-warn">Nothing about this account has been disclosed.</div>
+
+    <div class="card">
+      <div class="field">
+        <label for="reason">Reason code</label>
+        <select id="reason" required>
+          <option>Failed verification</option>
+          <option>Wrong party answered</option>
+        </select>
+        <div class="hint">A reason code is required.</div>
+      </div>
+      <div class="field">
+        <label for="notes">Notes (optional)</label>
+        <textarea id="notes"></textarea>
+      </div>
+      <div class="field">
+        <label for="followup">Next follow-up date</label>
+        <input type="date" id="followup" value="2026-12-11">
+      </div>
+      <div class="audit">Audit entry: reason code, follow-up 11 Dec, recorded by rep-0142, 10 Dec 10:07</div>
+      <div class="actions">
+        <a class="btn btn-primary" href="index.html">Log outcome and set follow-up</a>
+        <a class="btn btn-secondary" href="verify.html">Back</a>
+      </div>
+    </div>
+
+    <p><span class="pill pill-ok">End of path: logged, nothing disclosed</span></p>
+
+    <details class="annotation" open>
+      <summary>Annotation (prototype notes, not part of the portal)</summary>
+      <table>
+        <tr><th>Screen</th><td>Failed verification or wrong person (exception path)</td></tr>
+        <tr><th>Stories</th><td><span class="story-chip">EXC-01</span> <span class="story-chip">AUD-01</span></td></tr>
+        <tr><th>Key data shown</th><td>Reason code, notes, next follow-up date, audit entry preview; no account details</td></tr>
+        <tr><th>Rule</th><td>A reason code is required; recording it sets a follow-up date so the case is not dropped; the outcome is counted in the weekly exception summary and written to the audit log with the user ID and time</td></tr>
+        <tr><th>Next step</th><td>Back to the case queue</td></tr>
+        <tr><th>Branch outcome</th><td>End of path "Logged, nothing disclosed"</td></tr>
+      </table>
+    </details>
+  </main>
+  <footer>Prototype with fake data. No backend.</footer>
+</body>
+</html>

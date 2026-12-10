@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart-Recovery | Weekly exception summary</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-bar">
+    <div class="brand"><strong>Smart-Recovery</strong><span class="tag">Phase 1 prototype, rep-led</span></div>
+    <div class="user"><span>Gareth Evans (team leader)</span><span class="pill pill-neutral">Role: Team leader</span></div>
+  </header>
+  <main>
+    <h1>Weekly exception summary</h1>
+    <p class="purpose">Week of 7 to 11 Dec 2026 (fake data). Produced automatically each week, so nobody compiles it by hand.</p>
+    <p><a class="back" href="index.html">Back to case queue</a> | <a class="back" href="review-list.html">Review list and exception log</a> | <a class="back" href="signin.html">Sign out</a></p>
+
+    <div class="banner banner-info">Every count can be traced to the cases behind it, and the figures match the audit log.</div>
+
+    <div class="card">
+      <p class="card-title">Exceptions by reason code</p>
+      <table class="table">
+        <thead><tr><th>Reason</th><th class="num">Count</th><th>Cases</th></tr></thead>
+        <tbody>
+          <tr class="group"><td colspan="3">Collections side</td></tr>
+          <tr><td>Hardship</td><td class="num">3</td><td><a href="review-list.html">View 3 cases</a></td></tr>
+          <tr><td>Vulnerability</td><td class="num">1</td><td><a href="review-list.html">View 1 case</a></td></tr>
+          <tr><td>Bereavement</td><td class="num">0</td><td class="hint">None</td></tr>
+          <tr><td>Plan request</td><td class="num">2</td><td><a href="review-list.html">View 2 cases</a></td></tr>
+          <tr class="group"><td colspan="3">Compliance side</td></tr>
+          <tr><td>Dispute</td><td class="num">2</td><td><a href="review-list.html">View 2 cases</a></td></tr>
+          <tr><td>Legal</td><td class="num">0</td><td class="hint">None</td></tr>
+          <tr><td>Suspected fraud</td><td class="num">1</td><td><a href="review-list.html">View 1 case</a></td></tr>
+          <tr class="group"><td colspan="3">Payment claim (Finance)</td></tr>
+          <tr><td>Already paid, duplicate or over-deduction</td><td class="num">2</td><td><a href="review-list.html">View 2 cases</a></td></tr>
+          <tr class="total"><td>Total hand-offs (collections 6, compliance 3, payment claims 2)</td><td class="num">11</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <p class="card-title">Promises and follow-ups</p>
+        <table class="table">
+          <tbody>
+            <tr><td>Promises made</td><td class="num">24</td></tr>
+            <tr><td>Promises kept</td><td class="num">17</td></tr>
+            <tr><td>Broken promises</td><td class="num">5</td></tr>
+            <tr><td>Open cases with a follow-up date</td><td class="num">96% (123 of 128)</td></tr>
+            <tr><td>Overdue follow-ups</td><td class="num">3</td></tr>
+            <tr><td>Promises past due with no outcome recorded</td><td class="num">2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <p class="card-title">Other exceptions</p>
+        <table class="table">
+          <tbody>
+            <tr><td>Failed verification</td><td class="num">4</td></tr>
+            <tr><td>No response, retry-limit reviews</td><td class="num">6</td></tr>
+            <tr><td>Handed off, not accepted within the maximum hold</td><td class="num">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="card-title">Closed and handed-back cases by reason</p>
+      <table class="table">
+        <thead><tr><th>Outcome</th><th>Reason</th><th class="num">Count</th></tr></thead>
+        <tbody>
+          <tr><td>Closed</td><td>Payment claim</td><td class="num">2</td></tr>
+          <tr><td>Closed</td><td>Dispute</td><td class="num">1</td></tr>
+          <tr><td>Closed</td><td>Hardship</td><td class="num">1</td></tr>
+          <tr><td>Handed back</td><td>Plan request</td><td class="num">1</td></tr>
+          <tr><td>Handed back</td><td>Vulnerability</td><td class="num">1</td></tr>
+        </tbody>
+      </table>
+      <p class="hint">Close and hand-back is RTE-03, a post-hand-off step not yet on the signed-off To-Be map (open item).</p>
+    </div>
+
+    <div class="not-shown">The manager live view of these figures (REP-02) is a Should and first to drop. This is the static weekly summary.</div>
+
+    <details class="annotation" open>
+      <summary>Annotation (prototype notes, not part of the portal)</summary>
+      <table>
+        <tr><th>Screen</th><td>Weekly exception summary (team leader view)</td></tr>
+        <tr><th>Stories</th><td><span class="story-chip">REP-01</span> <span class="story-chip">ACC-01</span></td></tr>
+        <tr><th>Key data shown</th><td>Exceptions by reason code with collections side, compliance side and payment claims separate; promises made and kept; share of open cases with a follow-up date; failed verification; no-response and retry-limit reviews; broken promises; overdue follow-ups; promises past due with no outcome recorded; hand-offs not accepted within the maximum hold; closed and handed-back cases by reason</td></tr>
+        <tr><th>Rule</th><td>The summary is produced each week without anyone compiling it by hand; every count can be traced to the cases behind it; the figures match the audit log; team leaders and managers can read it</td></tr>
+        <tr><th>Next step</th><td>The team leader follows a count to its cases and acts on overdue or unaccepted hand-offs</td></tr>
+        <tr><th>Branch outcome</th><td>None; this is a report. Each count links to the cases behind it (the prototype links to the review list and exception log)</td></tr>
+      </table>
+    </details>
+  </main>
+  <footer>Prototype with fake data. No backend.</footer>
+</body>
+</html>

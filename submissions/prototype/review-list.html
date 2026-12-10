@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart-Recovery | Review list and exception log</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-bar">
+    <div class="brand"><strong>Smart-Recovery</strong><span class="tag">Phase 1 prototype, rep-led</span></div>
+    <div class="user"><span>Gareth Evans (team leader)</span><span class="pill pill-neutral">Role: Team leader</span></div>
+  </header>
+  <main>
+    <h1>Review list and exception log</h1>
+    <p class="purpose">The cases behind the weekly counts, week of 7 to 11 Dec 2026 (fake data, sample rows).</p>
+    <p><a class="back" href="weekly-summary.html">Back to weekly summary</a> | <a class="back" href="signin.html">Sign out</a></p>
+
+    <div class="card">
+      <p class="card-title">Review list: retry limit reached</p>
+      <p class="hint">Cases with no response after the last attempt, sent here with their contact history. Showing 2 of 6.</p>
+      <table class="table">
+        <thead><tr><th>Customer</th><th>Rep</th><th>Attempts</th><th>Contact history</th><th>Age on list</th></tr></thead>
+        <tbody>
+          <tr><td>Ms P. Hughes</td><td>rep-0117</td><td>3 of 3</td><td>Phone 2 Dec, SMS 4 Dec, email 8 Dec: no response</td><td>2 days (since 8 Dec)</td></tr>
+          <tr><td>Mr A. Reid</td><td>rep-0142</td><td>3 of 3</td><td>Voicemail 1 Dec, SMS 3 Dec, phone 9 Dec: no response</td><td>1 day (since 9 Dec)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <p class="card-title">Review list: handed off, not accepted within the maximum hold</p>
+      <p class="hint">Escalated to the accountable owner. Showing 1 of 1.</p>
+      <table class="table">
+        <thead><tr><th>Customer</th><th>Reason</th><th>Handed off</th><th>Owner</th><th>Maximum hold</th><th>Age on list</th></tr></thead>
+        <tbody>
+          <tr><td>Mrs R. Shah</td><td>Dispute</td><td>7 Dec, rep-0117</td><td>Daniel Okoye (compliance side)</td><td>2 working days (confirmed by Daniel as the default), passed 9 Dec</td><td>1 day (since 9 Dec)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <p class="card-title">Exception log</p>
+      <p class="hint">Every hand-off and failed verification, with the reason code. Showing 5 of 15 (11 hand-offs and 4 failed verifications).</p>
+      <table class="table">
+        <thead><tr><th>Reason</th><th>Customer</th><th>Rep</th><th>Logged</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Dispute</td><td>Mrs R. Shah</td><td>rep-0117</td><td>7 Dec</td><td><span class="pill pill-paused">Handed off, awaiting acceptance</span></td></tr>
+          <tr><td>Hardship</td><td>Mr T. Wilson</td><td>rep-0142</td><td>9 Dec</td><td><span class="pill pill-paused">Handed off, awaiting acceptance</span></td></tr>
+          <tr><td>Payment claim</td><td>Mr K. Bello</td><td>rep-0117</td><td>8 Dec</td><td><span class="pill pill-ok">Closed after hand-off</span></td></tr>
+          <tr><td>Plan request</td><td>Ms S. Park</td><td>rep-0142</td><td>8 Dec</td><td><span class="pill pill-warn">Handed back to the rep's queue</span></td></tr>
+          <tr><td>Failed verification</td><td>Mr C. Ortiz</td><td>rep-0142</td><td>9 Dec</td><td><span class="pill pill-neutral">Follow-up set for 11 Dec</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="not-shown">Closed and handed-back statuses come from the post-hand-off step (RTE-03), which is not yet on the signed-off To-Be map (open item).</div>
+
+    <details class="annotation" open>
+      <summary>Annotation (prototype notes, not part of the portal)</summary>
+      <table>
+        <tr><th>Screen</th><td>Review list and exception log (team leader view)</td></tr>
+        <tr><th>Stories</th><td><span class="story-chip">REM-03</span> <span class="story-chip">RTE-02</span> <span class="story-chip">REP-01</span> <span class="story-chip">ACC-01</span></td></tr>
+        <tr><th>Key data shown</th><td>Cases that reached the retry limit with their contact history; hand-offs not accepted within the maximum hold with owner and deadline; how long each case has been on the review list; the exception log by reason code with rep, date and status; sample rows only</td></tr>
+        <tr><th>Rule</th><td>After the last attempt with no response the case goes to the team-leader review list with its contact history; a hand-off not accepted within the maximum hold escalates to the accountable owner and shows in the weekly exception summary; every count in the weekly summary can be traced to the cases behind it; team leaders also see the exception log and the review list, which shows how long each case has been on it so a case sitting for days is visible</td></tr>
+        <tr><th>Next step</th><td>The team leader reviews the cases and chases the owner of any hand-off past its maximum hold</td></tr>
+        <tr><th>Branch outcome</th><td>None; this is a list. The decision a team leader takes on a case is outside this prototype</td></tr>
+      </table>
+    </details>
+  </main>
+  <footer>Prototype with fake data. No backend.</footer>
+</body>
+</html>

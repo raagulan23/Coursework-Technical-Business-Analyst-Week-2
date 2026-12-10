@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart-Recovery | Log contact result</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-bar">
+    <div class="brand"><strong>Smart-Recovery</strong><span class="tag">Phase 1 prototype, rep-led</span></div>
+    <div class="user"><span>Sam Ahmed (rep-0142)</span><span class="pill pill-neutral">Role: Rep</span></div>
+  </header>
+  <main>
+    <nav aria-label="Journey">
+      <ol class="stepper branch">
+        <li class="done">Case queue</li>
+        <li class="done">Verify identity</li>
+        <li class="done">Account</li>
+        <li class="current">Next action</li>
+        <li class="upcoming">Promise to pay</li>
+        <li class="upcoming">Confirmation</li>
+      </ol>
+    </nav>
+
+    <h1>Log contact result: no response</h1>
+    <p class="purpose">Mr D. Mensah, no response, retry 2 of 3. Log the attempt. The portal applies the retry rule.</p>
+
+    <div class="card">
+      <dl class="kv">
+        <dt>Customer</dt><dd>Mr D. Mensah</dd>
+        <dt>Attempts so far</dt><dd>2 of 3: voicemail 4 Dec, SMS 8 Dec</dd>
+        <dt>Retry rule</dt><dd>3 attempts over 5 working days, with the rep varying the channel</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <label for="result">Result</label>
+        <select id="result">
+          <option>No response</option>
+          <option>Customer ended contact</option>
+        </select>
+        <div class="hint">The reason is recorded with the attempt.</div>
+      </div>
+      <div class="field">
+        <label for="channel">Channel used (attempt 3)</label>
+        <select id="channel">
+          <option>Phone</option>
+          <option>Email</option>
+          <option>SMS</option>
+        </select>
+      </div>
+      <div class="audit">Audit entry: attempt 3 of 3, channel logged, rep-0142, 10 Dec 10:20</div>
+    </div>
+
+    <div class="card">
+      <p class="card-title">What happens after this attempt</p>
+      <table class="table">
+        <thead><tr><th>Attempt</th><th>Outcome</th></tr></thead>
+        <tbody>
+          <tr><td>1 or 2 of 3</td><td>The next retry date is set and the case returns to the queue</td></tr>
+          <tr><td>3 of 3, still no response</td><td>The case goes to the team-leader review list with its contact history</td></tr>
+        </tbody>
+      </table>
+      <div class="actions">
+        <a class="btn btn-primary" href="index.html">Log attempt 3 and send to team-leader review</a>
+        <a class="btn btn-secondary" href="index.html">Back to case queue</a>
+      </div>
+    </div>
+
+    <p><span class="pill pill-ok">End of path: team leader decides next step</span></p>
+    <p class="hint">Retries are never raised for a case that is "handed off, awaiting acceptance".</p>
+
+    <details class="annotation" open>
+      <summary>Annotation (prototype notes, not part of the portal)</summary>
+      <table>
+        <tr><th>Screen</th><td>Log contact result: no response (exception path, customer abandonment)</td></tr>
+        <tr><th>Stories</th><td><span class="story-chip">REM-03</span></td></tr>
+        <tr><th>Key data shown</th><td>Attempts so far with channel, the retry rule, the result and channel for this attempt, what happens next</td></tr>
+        <tr><th>Rule</th><td>The reason is recorded and the next retry date is set; the default is 3 attempts over 5 working days with the channel varied, each attempt logged; after the last attempt with no response the case goes to the team-leader review list with its contact history; the numbers can be changed without a rebuild; no retry is raised while a case is handed off</td></tr>
+        <tr><th>Next step</th><td>Log the attempt</td></tr>
+        <tr><th>Branch outcome</th><td>Attempts 1 or 2: next retry set. Attempt 3: end of path "Team leader decides next step"</td></tr>
+      </table>
+    </details>
+  </main>
+  <footer>Prototype with fake data. No backend.</footer>
+</body>
+</html>

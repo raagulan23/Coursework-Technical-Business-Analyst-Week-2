@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart-Recovery | Next action</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-bar">
+    <div class="brand"><strong>Smart-Recovery</strong><span class="tag">Phase 1 prototype, rep-led</span></div>
+    <div class="user"><span>Sam Ahmed (rep-0142)</span><span class="pill pill-neutral">Role: Rep</span></div>
+  </header>
+  <main>
+    <nav aria-label="Journey">
+      <ol class="stepper">
+        <li class="done">Case queue</li>
+        <li class="done">Verify identity</li>
+        <li class="done">Account</li>
+        <li class="current">Next action</li>
+        <li class="upcoming">Promise to pay</li>
+        <li class="upcoming">Confirmation</li>
+      </ol>
+    </nav>
+
+    <h1>Choose next action</h1>
+    <p class="purpose">Ms J. Carter, promise broken. Pick the outcome of the conversation.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <p class="card-title">Customer agrees to pay</p>
+        <p>Record the promise: amount, date and channel.</p>
+        <a class="btn btn-primary" href="promise.html">Record a promise to pay</a>
+      </div>
+      <div class="card">
+        <p class="card-title">No response, or customer ended contact</p>
+        <p>Log the attempt and set the next retry.</p>
+        <a class="btn btn-secondary" href="no-response.html">Log no response</a>
+      </div>
+      <div class="card">
+        <p class="card-title">Customer asks for a payment plan</p>
+        <p>Plans are not offered in Phase 1. The request is logged and handed off with the context pack.</p>
+        <a class="btn btn-secondary" href="handoff.html">Hand off: plan request</a>
+      </div>
+      <div class="card">
+        <p class="card-title">Hardship, vulnerability, bereavement, dispute, legal, suspected fraud or payment claim</p>
+        <p>Hand the case to the right team with the context pack. Contact is paused.</p>
+        <a class="btn btn-danger-outline" href="handoff.html">Hand off to a team</a>
+      </div>
+    </div>
+
+    <p class="hint">A rep can raise a hand-off at any step.</p>
+    <p><a class="back" href="account.html">Back to account summary</a></p>
+
+    <details class="annotation" open>
+      <summary>Annotation (prototype notes, not part of the portal)</summary>
+      <table>
+        <tr><th>Screen</th><td>Choose next action</td></tr>
+        <tr><th>Stories</th><td><span class="story-chip">PRO-01</span> <span class="story-chip">RTE-01</span> <span class="story-chip">REM-03</span></td></tr>
+        <tr><th>Key data shown</th><td>Customer name and current status; the four outcomes of the conversation</td></tr>
+        <tr><th>Rule</th><td>A hand-off can be raised from any open case at any step; payment plans are not offered or calculated, a plan request is only logged and routed; if the rep chooses a hand-off reason, no promise is saved</td></tr>
+        <tr><th>Next step</th><td>The rep picks the outcome: promise, no response, or hand-off</td></tr>
+        <tr><th>Branch outcome</th><td>Agrees to pay goes to the promise form (main path); no response goes to Log no response; plan request or any hand-off reason goes to the hand-off screen</td></tr>
+      </table>
+    </details>
+  </main>
+  <footer>Prototype with fake data. No backend.</footer>
+</body>
+</html>

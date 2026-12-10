@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart-Recovery | Staff sign-in</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-bar">
+    <div class="brand"><strong>Smart-Recovery</strong><span class="tag">Phase 1 prototype, rep-led</span></div>
+    <div class="user"><span>Not signed in</span></div>
+  </header>
+  <main>
+    <div class="narrow">
+      <h1>Staff sign-in</h1>
+      <p class="purpose">Bank staff only. Sign in as yourself to see the portal for your role.</p>
+
+      <div class="card">
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" value="sam.ahmed" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" value="demo-rep-1" autocomplete="off">
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="index.html">Sign in</a>
+        </div>
+        <p class="hint">This is the bank's existing staff sign-in, reused by Smart-Recovery. It is not a new login build.</p>
+      </div>
+
+      <div class="card">
+        <p class="card-title">Try another demo account</p>
+        <p class="hint">Prototype only. The usernames and passwords are in the annotation below.</p>
+        <div class="actions">
+          <a class="btn btn-secondary" href="weekly-summary.html">Sign in as team leader</a>
+          <a class="btn btn-secondary" href="signin-no-role.html">Sign in with no role</a>
+        </div>
+      </div>
+
+      <div class="not-shown">Customer-facing access (login or self-service link) is a later consideration. It depends on an identity service, compliance approval and hardship routing, and is not needed for Phase 1.</div>
+    </div>
+
+    <details class="annotation" open>
+      <summary>Annotation (prototype notes, not part of the portal)</summary>
+      <table>
+        <tr><th>Screen</th><td>Staff sign-in (landing page)</td></tr>
+        <tr><th>Stories</th><td><span class="story-chip">ACC-01</span></td></tr>
+        <tr><th>Key data shown</th><td>Username and password fields; demo credentials (fake, prototype only): rep sam.ahmed / demo-rep-1, team leader gareth.evans / demo-lead-1, user with no role alex.temp / demo-none-1</td></tr>
+        <tr><th>Rule</th><td>Each user signs in as an individual with no shared logins; this screen stands in for the bank's existing staff sign-in, which is reused, so it is not a new login build and sits before the mapped journey; reps open and update cases, team leaders also see the exception log and the review list, managers read the summary reports; every change records the user who made it; a user with no role sees no case data; there is no customer login in Phase 1</td></tr>
+        <tr><th>Next step</th><td>The user signs in and lands on the view for their role</td></tr>
+        <tr><th>Branch outcome</th><td>Rep goes to the case queue (main path); team leader goes to the weekly exception summary; a user with no role goes to the no-role screen (exception path)</td></tr>
+      </table>
+    </details>
+  </main>
+  <footer>Prototype with fake data. No backend.</footer>
+</body>
+</html>

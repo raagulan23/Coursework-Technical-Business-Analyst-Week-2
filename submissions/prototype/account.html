@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart-Recovery | Account summary</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-bar">
+    <div class="brand"><strong>Smart-Recovery</strong><span class="tag">Phase 1 prototype, rep-led</span></div>
+    <div class="user"><span>Sam Ahmed (rep-0142)</span><span class="pill pill-neutral">Role: Rep</span></div>
+  </header>
+  <main>
+    <nav aria-label="Journey">
+      <ol class="stepper">
+        <li class="done">Case queue</li>
+        <li class="done">Verify identity</li>
+        <li class="current">Account</li>
+        <li class="upcoming">Next action</li>
+        <li class="upcoming">Promise to pay</li>
+        <li class="upcoming">Confirmation</li>
+      </ol>
+    </nav>
+
+    <h1>Account summary</h1>
+    <p class="purpose">Current status, last outcome and next step for this case.</p>
+
+    <div class="card">
+      <dl class="kv">
+        <dt>Customer</dt><dd>Ms J. Carter</dd>
+        <dt>Account</dt><dd>ending 4821</dd>
+        <dt>Amount overdue</dt><dd>£312.40</dd>
+        <dt>Status</dt><dd><span class="pill pill-danger">Promise broken</span></dd>
+        <dt>Last outcome</dt><dd>Promised £100 on 1 Dec, not received</dd>
+        <dt>Next step</dt><dd>Follow-up overdue since 8 Dec. Contact the customer and agree a new promise.</dd>
+      </dl>
+      <div class="audit">Identity check recorded by rep-0142, 10 Dec 10:05</div>
+    </div>
+
+    <div class="card">
+      <p class="card-title">Change status</p>
+      <div class="field">
+        <label for="status">Status</label>
+        <select id="status">
+          <option>Promise made</option>
+          <option selected>Promise broken</option>
+          <option>No response</option>
+          <option>Contacted awaiting payment</option>
+          <option>Paid in full</option>
+          <option>Closed</option>
+        </select>
+        <div class="hint">Example values only. The agreed status list is owned by STA-01. "Handed off, awaiting acceptance" and "Handed back" are set only by hand-off actions.</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="next-action.html">Choose next action</a>
+    </div>
+    <p><a class="back" href="index.html">Back to case queue</a></p>
+
+    <details class="annotation" open>
+      <summary>Annotation (prototype notes, not part of the portal)</summary>
+      <table>
+        <tr><th>Screen</th><td>Account summary</td></tr>
+        <tr><th>Stories</th><td><span class="story-chip">STA-01</span> <span class="story-chip">REM-01</span></td></tr>
+        <tr><th>Key data shown</th><td>Customer name, account ending, amount overdue, current status, last outcome, next step (follow-up date and what is due), the verification record</td></tr>
+        <tr><th>Rule</th><td>Shown only after verification is recorded; the status is chosen from one agreed list; the hand-off statuses can only be set by hand-off actions; works without the history summary (SUM-01 is not in this prototype)</td></tr>
+        <tr><th>Next step</th><td>The rep chooses the next action</td></tr>
+        <tr><th>Branch outcome</th><td>None on this screen; without a recorded verification the case cannot be opened</td></tr>
+      </table>
+    </details>
+  </main>
+  <footer>Prototype with fake data. No backend.</footer>
+</body>
+</html>

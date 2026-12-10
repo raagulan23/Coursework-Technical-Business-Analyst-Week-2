@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart-Recovery | Case queue</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-bar">
+    <div class="brand"><strong>Smart-Recovery</strong><span class="tag">Phase 1 prototype, rep-led</span></div>
+    <div class="user"><span>Sam Ahmed (rep-0142)</span><span class="pill pill-neutral">Role: Rep</span></div>
+  </header>
+  <main>
+    <nav aria-label="Journey">
+      <ol class="stepper">
+        <li class="current">Case queue</li>
+        <li class="upcoming">Verify identity</li>
+        <li class="upcoming">Account</li>
+        <li class="upcoming">Next action</li>
+        <li class="upcoming">Promise to pay</li>
+        <li class="upcoming">Confirmation</li>
+      </ol>
+    </nav>
+
+    <h1>Case queue</h1>
+    <p class="purpose">Today's follow-ups for this rep. Reminders appear here on the due date.</p>
+
+    <div class="grid-3">
+      <div class="card"><div class="tile-number">2</div><div class="tile-label">Due today</div></div>
+      <div class="card"><div class="tile-number">1</div><div class="tile-label">Overdue</div></div>
+      <div class="card"><div class="tile-number">1</div><div class="tile-label">Paused (handed off)</div></div>
+    </div>
+
+    <div class="card">
+      <table class="table">
+        <thead>
+          <tr><th>Customer</th><th>Status</th><th>Follow-up</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ms J. Carter</td>
+            <td>Promise broken</td>
+            <td><span class="pill pill-danger">Overdue since 8 Dec</span></td>
+            <td><a class="btn btn-primary" href="verify.html">Open case</a></td>
+          </tr>
+          <tr>
+            <td>Mr D. Mensah</td>
+            <td>No response, retry 2 of 3</td>
+            <td><span class="pill pill-warn">Due today</span></td>
+            <td><a class="btn btn-secondary" href="no-response.html">Log contact result</a></td>
+          </tr>
+          <tr>
+            <td>Mrs L. Okafor</td>
+            <td>Promise made</td>
+            <td><span class="pill pill-warn">Due today</span></td>
+            <td><a class="btn btn-secondary" href="promise-due.html">Record promise outcome</a></td>
+          </tr>
+          <tr>
+            <td>Mr T. Wilson</td>
+            <td>Handed off, awaiting acceptance</td>
+            <td><span class="pill pill-paused">Contact paused</span></td>
+            <td class="hint">No reminders while awaiting acceptance</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="banner banner-info">Reminders appear on the due date, so a follow-up set on one shift is still shown on the next.</div>
+
+    <div class="card">
+      <p class="card-title">Team leader view</p>
+      <a class="btn btn-secondary" href="weekly-summary.html">Team leader view: weekly summary</a>
+    </div>
+
+    <div class="not-shown">A vulnerability indicator in this queue, visible before the rep dials and with no balance, is a later consideration. It is not a Phase 1 story and is not shown here. It depends on a vulnerability flag existing in the legacy database and on Daniel Okoye's vulnerable-customer policy. In Phase 1 the rep enters the indicator in the hand-off context pack (RTE-01), and the hand-off pause is the only control. Customer-facing access (login or self-service link) is also a later consideration. It depends on an identity service, compliance approval and hardship routing, and is not needed for Phase 1.</div>
+
+    <p><a class="back" href="signin.html">Sign out</a></p>
+
+    <details class="annotation" open>
+      <summary>Annotation (prototype notes, not part of the portal)</summary>
+      <table>
+        <tr><th>Screen</th><td>Case queue (rep home)</td></tr>
+        <tr><th>Stories</th><td><span class="story-chip">REM-01</span> <span class="story-chip">ACC-01</span></td></tr>
+        <tr><th>Key data shown</th><td>Customer name, status, follow-up date; counts of due today, overdue and paused cases; the rep's role label; the case queue shows no balance or account details</td></tr>
+        <tr><th>Rule</th><td>A reminder shows on the follow-up due date or when overdue, and carries across shifts; none for paid or closed cases or cases with no follow-up; handed-off cases are paused; no balance or account details are shown before identity is verified</td></tr>
+        <tr><th>Next step</th><td>The rep opens a case</td></tr>
+        <tr><th>Branch outcome</th><td>Case 1 goes to Verify identity (main path); Case 2 goes to Log contact result (REM-03); Case 3 goes to Record promise outcome (PRO-03); Case 4 is paused and not clickable</td></tr>
+      </table>
+    </details>
+  </main>
+  <footer>Prototype with fake data. No backend.</footer>
+</body>
+</html>
