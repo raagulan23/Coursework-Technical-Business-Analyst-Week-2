@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smart-Recovery | Promise to pay</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="prototype.js" defer></script>
 </head>
 <body>
   <header class="app-bar">
@@ -53,7 +54,7 @@
       <div class="audit">Tied to: identity check recorded by rep-0142, 10 Dec 10:05</div>
       <p class="hint">Saving sets the follow-up date to the promise date and writes an audit entry.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="confirmation.html">Save promise</a>
+        <a class="btn btn-primary" href="confirmation.html" data-validate-promise data-today="2026-12-10">Save promise</a>
         <a class="btn btn-secondary" href="handoff.html">Hand off instead</a>
         <a class="btn btn-secondary" href="next-action.html">Back</a>
       </div>

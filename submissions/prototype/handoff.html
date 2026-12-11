@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smart-Recovery | Hand off to a team</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="prototype.js" defer></script>
 </head>
 <body>
   <header class="app-bar">
@@ -30,6 +31,7 @@
       <div class="field">
         <label for="reason">Reason code</label>
         <select id="reason" required>
+          <option value="">Select a reason code</option>
           <optgroup label="Collections side (owner: Gareth Evans)">
             <option selected>Hardship</option>
             <option>Vulnerability</option>
@@ -79,7 +81,7 @@
       </dl>
       <div class="audit">Audit entry: hand-off, reason Hardship, status changed to "handed off, awaiting acceptance", rep-0142, 10 Dec 10:12</div>
       <div class="actions">
-        <a class="btn btn-primary" href="index.html">Raise hand-off</a>
+        <a class="btn btn-primary" href="index.html" data-needs-reason>Raise hand-off</a>
         <a class="btn btn-secondary" href="next-action.html">Back</a>
       </div>
     </div>

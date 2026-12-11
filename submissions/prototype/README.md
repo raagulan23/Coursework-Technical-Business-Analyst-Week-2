@@ -2,11 +2,17 @@
 
 ## Purpose
 
-Clickable HTML/CSS prototype of the rep-led Phase 1 journey. The screens follow the Phase 1 scope (rep-led, Must stories only), see [phase-1-scope.md](../phase-1-scope.md). Story IDs refer to the backlog in [smart-recovery-phase1-backlog-notes.md](../smart-recovery-phase1-backlog-notes.md) and [Jira_SR1.csv](../Jira_SR1.csv). Fake data only, no backend.
+Clickable HTML/CSS prototype of the rep-led Phase 1 journey, with a small script that enforces three backlog rules (see How to open). The screens follow the Phase 1 scope (rep-led, Must stories only), see [phase-1-scope.md](../phase-1-scope.md). Story IDs refer to the backlog in [smart-recovery-phase1-backlog-notes.md](../smart-recovery-phase1-backlog-notes.md) and [Jira_SR1.csv](../Jira_SR1.csv). Fake data only, no backend.
 
 ## How to open
 
-Open `signin.html` in a browser and click through. The pages are static: saving or handing off a case does not change the queue. Demo credentials are listed in the sign-in annotation below (fake, prototype only).
+Open `signin.html` in a browser and click through. Saving or handing off a case does not change the queue, and nothing is stored. A small script (`prototype.js`) enforces three rules that are already in the backlog; everything else is static:
+
+- Identity verification (PRO-01): "Verified, open account" works only when every item of the check is ticked, and the "Will record" line counts the items ticked. Otherwise the rep uses "Could not verify, or wrong person".
+- Promise to pay (PRO-01): "Save promise" is blocked for an amount of £0 or less, or a date before the prototype's fixed date of 10 Dec 2026, and the hint turns red.
+- Hand-off (RTE-01): "Raise hand-off" is blocked until a reason code is chosen.
+
+Demo credentials are listed in the sign-in annotation below (fake, prototype only).
 
 ## Fake data
 
@@ -192,6 +198,8 @@ Each screen's annotation is repeated here and shown at the bottom of the page.
 - Receiving-role screen (RTE-02, RTE-03): receiving-role users (any team leader on the collections side; compliance side and Finance holders named by Daniel) accept, close or hand back in the portal under ACC-01, but their screen is not part of this prototype. The hand-off screen and the exception log show the result.
 - Customer-facing access (login, self-service link): a later consideration. It depends on an identity service, compliance approval and hardship routing, and is not needed to approve Phase 1.
 - Payment-plan selection: out of Phase 1. A plan request is logged and handed off (RTE-01).
+- Second hand-back (RTE-03): a case handed back a second time goes to the team-leader review list, not the rep's queue. It is a backlog rule only and is not shown as a sample row.
+- Case-history view for team leaders: a later consideration, not a Phase 1 story and not shown. It would need a new screen and a read-only reviewer role, and it overlaps with the one-screen history summary (SUM-01).
 - Customer confirmation and due-date message (MSG-01): Should, first to drop.
 - Manager live view (REP-02) and one-screen history summary (SUM-01): Should, first to drop.
 - Close and hand-back by the receiving team (RTE-03): a note on the hand-off screen only. It is post-hand-off and not yet on the signed-off To-Be map (open item).
@@ -219,3 +227,5 @@ Walkthrough questions (text walkthrough with Gareth and Priya, 10 Dec 2026):
 | Who accepts a case, and who is the escalation owner? | Priya, then Gareth and Daniel (14:01 and 14:05) | Hand-off, sign-in and review-list annotations show receiving roles by function: any team leader on the collections side (Gareth escalation owner), compliance side and Finance holders named by Daniel. Exception log has an "Accepted by" column | ACC-01: three receiving roles by function, access only to routed cases. RTE-02: acceptance by the role, accepted-by in the audit entry, max-hold, pause and escalation owner as separate settings per route. RTE-03: hand-back reason mandatory. REP-01: accepted-by in the exception log. No re-estimate |
 | Finance route has no maximum hold | Daniel (14:06) | Maximum hold line on the hand-off screen shows Finance 2 working days as a flagged assumption | RTE-02: Finance default 2 working days, a flagged assumption that may prove shorter |
 | Count promises past due with no outcome recorded, because manual outcome entry may be skipped | Gareth | Row added to the weekly summary and its annotation | REP-01: new acceptance criterion, no re-estimate |
+| Should a team leader be able to open a case's full history? | Priya | None. Left out of Phase 1 as a later consideration; no safe scope remains after the Should items | No change (AUD-01 and ACC-01 unchanged) |
+| Should a second hand-back go to the team-leader review list? | Priya | None; a backlog rule only, using the existing review list | RTE-03: new acceptance criterion, no re-estimate |

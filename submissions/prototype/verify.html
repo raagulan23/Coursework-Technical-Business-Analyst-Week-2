@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smart-Recovery | Verify identity</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="prototype.js" defer></script>
 </head>
 <body>
   <header class="app-bar">
@@ -49,7 +50,7 @@
     <div class="banner banner-info">No account details are shown until verification is recorded.</div>
 
     <div class="actions">
-      <a class="btn btn-primary" href="account.html">Verified, open account</a>
+      <a class="btn btn-primary" href="account.html" data-needs-all-ticked>Verified, open account</a>
       <a class="btn btn-danger-outline" href="verify-failed.html">Could not verify, or wrong person</a>
     </div>
     <p><a class="back" href="index.html">Back to case queue</a></p>

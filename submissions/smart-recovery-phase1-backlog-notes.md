@@ -77,7 +77,7 @@ This is not screen order: the audit trail, data store, access and routing rules 
 
 - Max-hold defaults, set separately for each route: 1 working day on the collections side is confirmed by Gareth; 2 working days on the compliance side is confirmed by Daniel as the default, with Daniel as the setting owner; 2 working days for Finance is a flagged assumption that may prove shorter. None is a policy-derived figure. Escalation goes to a named fallback: Gareth (collections side), Daniel (compliance side and Finance, for now, as interim accountable owner).
 - Receiving roles (ACC-01): who accepts, closes or hands back a case is a role defined by function, not an individual. Collections side: any team leader, with the size of the team-leader pool a flagged assumption for Gareth to confirm. Compliance side and Finance reconciliation: holders named by Daniel before go-live (flagged assumptions). The accepted-by user is recorded in the audit entry and shown in the exception log.
-- Hand-back and close: after accepting, the receiving function can close a case or hand it back to the rep's queue (RTE-03, new status "handed back"). Gareth asked for this after the To-Be sign-off, so the map ends at hand-off. The map is not redrawn.
+- Hand-back and close: after accepting, the receiving function can close a case or hand it back to the rep's queue (RTE-03, new status "handed back"). Gareth asked for this after the To-Be sign-off, so the map ends at hand-off. The map is not redrawn. A second hand-back goes to the team-leader review list, so a case cannot bounce between teams (Priya, an RTE-03 criterion).
 - Age of cases on the team-leader review list (Gareth, Task 5 review) is now an acceptance criterion on REP-01. It is derived from the date a case entered the list, so there is no new data and no re-estimate.
 - Identity check: the name and location of the bank's documented check are unconfirmed, so the item list is a flagged assumption. Daniel accepts recording the items ticked (never the answers) with the user ID, time and check version.
 - Vulnerability flag: where it lives today and the policy for treating flagged customers are not known (Daniel). A queue indicator is a later consideration. In Phase 1 the rep enters the indicator in the hand-off context pack (RTE-01).
@@ -103,8 +103,13 @@ Raised in the prototype walkthrough with Gareth, Priya and Daniel. None changes 
 | RTE-02 | Acceptance is by a receiving-role user, with the accepted-by user ID in the audit entry. Max-hold, pause and escalation owner are separate settings per route. Finance default 2 working days (flagged assumption). Escalation goes to a named fallback (Gareth for the collections side, Daniel for the compliance side and Finance, for now) | Gareth, Daniel |
 | RTE-03 | Hand-back reason is mandatory, and close and hand-back are done by the receiving role | Daniel |
 | REP-01 | New criterion: the exception log shows who accepted each handed-off case. Third small criterion derived from existing audit and date data, so no re-estimate | Gareth |
+| RTE-03 | New criterion: a case handed back a second time goes to the team-leader review list, not the rep's queue, so it cannot bounce between teams. It reuses the existing review list and audit entries (no new data, queue or screen). Stays 3 points: relative sizing, no confirmed velocity | Priya |
+| RTE-02, REP-01, ACC-01 | Tidy-up, no scope or points change: assumptions and defaults moved from the acceptance criteria into Notes (RTE-02 now has 5 criteria), and change history removed from the Jira notes because it is recorded here | Raul |
 
-Not added to the backlog: a vulnerability indicator in the case queue (a later consideration; no known legacy flag or policy).
+Not added to the backlog:
+
+- A vulnerability indicator in the case queue (a later consideration; no known legacy flag or policy).
+- A read-only case-history view for team leaders and reviewers (a later consideration). It would need a new screen, a read-only reviewer role in ACC-01 and a re-check of the AUD-01 points, and it overlaps with SUM-01. Priya advised leaving it out unless Gareth or Daniel needs it for approval.
 
 ## Story index
 
